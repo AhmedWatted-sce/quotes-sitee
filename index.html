@@ -14,119 +14,131 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
-
 /* ========================================
    متغيرات الألوان والتصميم
    ======================================== */
 :root {
   --main-gold: #D6C5AE;
   --main-gold-dark: #b8a68e;
-  --main-gold-trans: rgba(214, 197, 174, 0.15);
+  --main-gold-trans: rgba(214, 197, 174, 0.12);
   --bg-black: #000000;
+  --surface-dark: #111111;
+  --border-subtle: rgba(255, 255, 255, 0.12);
   --text-white: #ffffff;
   --app-color: var(--main-gold);
   --app-color-transparent: var(--main-gold-trans);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body { 
   margin: 0; 
   font-family: 'Cairo', sans-serif;
   background: var(--bg-black);
-  color: white; 
-  overflow: hidden; /* لمنع السكرول المزدوج */
+  color: var(--text-white); 
+  overflow: hidden;
 }
-#bg { 
-  position: fixed; 
-  top: 0; 
-  left: 0; 
-  width: 100%; 
-  height: 100%; 
-  background-size: cover; 
-  background-position: center; 
-  filter: blur(25px) brightness(0.5); 
-  transform: scale(1.2); 
-  transition: background-image 0.5s ease-in-out; 
-  z-index: -1; 
+
+/* شريط تمرير أنيق ومخصص */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(214, 197, 174, 0.25);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--main-gold);
 }
 
 /* شاشة البداية */
 .overlay { 
   position: fixed; 
-  width: 100%; 
-  height: 100%; 
-  background: rgba(0,0,0,0.7); 
+  inset: 0;
+  background: var(--bg-black); 
   display: flex; 
   flex-direction: column; 
   justify-content: center; 
   align-items: center; 
   z-index: 50; 
-  gap: 20px; 
+  gap: 24px; 
+  transition: opacity 0.4s ease;
 }
 
 .start-icon { 
-  width: 100px; 
-  height: 100px; 
-  border-radius: 20px; 
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+  width: 105px; 
+  height: 105px; 
+  border-radius: 26px; 
+  box-shadow: 0 12px 35px rgba(214, 197, 174, 0.15); 
+  border: 1px solid var(--main-gold-trans);
 }
 
 .start-btn { 
-  padding: 18px 40px; 
+  padding: 16px 44px; 
   font-size: 18px; 
+  font-weight: 700;
   font-family: 'Tajawal', sans-serif; 
-  border-radius: 20px; 
-  border: none; 
-  backdrop-filter: blur(10px); 
-  background: rgba(255,255,255,0.15); 
-  color: white; 
+  border-radius: 16px; 
+  border: 1px solid var(--main-gold); 
+  background: var(--main-gold-trans); 
+  color: var(--main-gold); 
   cursor: pointer; 
-  transition: 0.3s; 
-  box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+  transition: all 0.25s ease; 
+}
+
+.start-btn:hover {
+  background: var(--main-gold);
+  color: var(--bg-black);
+  transform: translateY(-2px);
 }
 
 #splashScreen { 
   position: fixed; 
-  top: 0; 
-  left: 0; 
-  width: 100%; 
-  height: 100%; 
-  background: black; 
+  inset: 0;
+  background: var(--bg-black); 
   display: none; 
   justify-content: center; 
   align-items: center; 
   z-index: 55; 
   opacity: 0; 
-  transition: opacity 0.5s ease; 
+  transition: opacity 0.4s ease; 
 }
 
 #splashScreen img { 
-  width: 150px; 
-  height: 150px; 
-  border-radius: 30px; 
-  animation: pulseIcon 1.5s infinite; 
+  width: 130px; 
+  height: 130px; 
+  border-radius: 28px; 
+  animation: pulseIcon 1.4s infinite ease-in-out; 
 }
 
 @keyframes pulseIcon { 
-  0% { transform: scale(1); opacity: 0.8; } 
-  50% { transform: scale(1.05); opacity: 1; } 
-  100% { transform: scale(1); opacity: 0.8; } 
+  0%, 100% { transform: scale(1); opacity: 0.85; } 
+  50% { transform: scale(1.06); opacity: 1; } 
 }
 
-/* الحاوية الرئيسية وشريط التنقل - تم إصلاح التموضع */
+/* الحاوية الرئيسية وشريط التنقل */
 #mainApp { 
-  display: none; /* تغيير لضمان عدم تداخل الطول */
+  display: none; 
   min-height: 100dvh; 
   position: relative; 
   z-index: 5; 
+  background: var(--bg-black);
 }
 
 .header-container { 
   display: flex; 
   flex-direction: column; 
   align-items: center; 
-  padding: 15px 0 10px 0; 
-  background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); 
-  position: fixed; /* جعل القائمة تطفو فوق الفيد */
+  padding: 14px 0 10px 0; 
+  background: linear-gradient(to bottom, rgba(0,0,0,0.92) 60%, transparent); 
+  position: fixed; 
   top: 0; 
   left: 0;
   right: 0;
@@ -135,18 +147,27 @@ body {
   width: 100%; 
 }
 
+.desktop-logo {
+  display: none;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 24px;
+  font-weight: 900;
+  margin-bottom: 10px;
+  letter-spacing: -0.5px;
+}
+
 .streak-badge { 
-  background: var(--app-color-transparent); 
-  border: 1px solid var(--app-color); 
+  background: rgba(15, 15, 15, 0.85); 
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(214, 197, 174, 0.4); 
   color: var(--app-color); 
-  padding: 5px 15px; 
-  border-radius: 20px; 
-  font-size: 14px; 
-  font-weight: bold; 
+  padding: 5px 16px; 
+  border-radius: 50px; 
+  font-size: 13px; 
+  font-weight: 700; 
   display: flex; 
   align-items: center; 
-  gap: 5px; 
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3); 
+  gap: 6px; 
 }
 
 .header { 
@@ -156,9 +177,7 @@ body {
   flex-wrap: nowrap; 
   overflow-x: auto; 
   width: 100%; 
-  padding: 5px 10px; 
-  box-sizing: border-box; 
-  -webkit-overflow-scrolling: touch; 
+  padding: 4px 12px; 
   scrollbar-width: none; 
 }
 
@@ -169,24 +188,23 @@ body {
 .nav-btn { 
   white-space: nowrap; 
   flex-shrink: 0; 
-  background: rgba(255,255,255,0.1); 
-  border: 1px solid rgba(255,255,255,0.2); 
-  color: white; 
-  padding: 10px 15px; 
-  border-radius: 20px; 
+  background: rgba(20, 20, 20, 0.75); 
+  border: 1px solid var(--border-subtle); 
+  color: #ccc; 
+  padding: 9px 16px; 
+  border-radius: 50px; 
   font-family: 'Tajawal', sans-serif; 
-  font-size: 13px; 
-  font-weight: bold; 
+  font-size: 14px; 
+  font-weight: 700; 
   cursor: pointer; 
-  transition: 0.3s; 
+  transition: all 0.25s ease; 
   backdrop-filter: blur(10px); 
 }
 
 .nav-btn.active { 
-  background: transparent; 
+  background: var(--main-gold-trans); 
   color: var(--app-color); 
-  border: 1px solid var(--app-color); 
-  box-shadow: none; 
+  border-color: var(--app-color); 
 }
 
 /* الأقسام العامة */
@@ -195,7 +213,6 @@ body {
   flex-direction: column; 
   align-items: center; 
   width: 100%; 
-  box-sizing: border-box; 
 }
 
 .tab-content.active-tab { 
@@ -203,24 +220,25 @@ body {
 }
 
 /* ========================================
-   تنسيقات التيك توك العمودي (رسالة اليوم)
-   (سريعة وسلسة وملء الشاشة تماماً)
+   تنسيقات الفيد العمودي (رسالة اليوم) - خلفية سوداء صافية
    ======================================== */
 #todayTab { 
   padding: 0; 
   margin: 0; 
   height: 100dvh;
+  background: var(--bg-black);
 }
 
 .feed-container { 
-  height: 100vh; 
+  height: 100dvh; 
   width: 100vw; 
   overflow-y: scroll; 
   scroll-snap-type: y mandatory; 
-  scroll-behavior: smooth; /* للحفاظ على سلاسة الأداء وإلغاء البطء */
+  scroll-behavior: smooth; 
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; 
   position: relative;
+  background: var(--bg-black);
 }
 
 .feed-container::-webkit-scrollbar { 
@@ -228,38 +246,17 @@ body {
 }
 
 .post {
-  height: 100vh;
+  height: 100dvh;
   width: 100%;
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   scroll-snap-align: start;
-  background: #000;
-}
-.post-bg-blur { 
-  position: absolute; 
-  top: -5%; left: -5%; right: -5%; bottom: -5%;
-  background-size: cover; 
-  background-position: center; 
-  filter: blur(10px) brightness(0.5); 
-  z-index: 0; 
-  transform: translateZ(0); 
-  will-change: transform;
+  scroll-snap-stop: always;
+  background: var(--bg-black);
 }
 
-.post-bg-blur { 
-  position: absolute; 
-  top: -5%; left: -5%; right: -5%; bottom: -5%;
-  background-size: cover; 
-  background-position: center; 
-  filter: blur(10px) brightness(0.5); 
-  z-index: 0; 
-  transform: translateZ(0); 
-  will-change: transform;
-}
-
-/* حاوية تجمع البطاقة + الأزرار مع بعض كوحدة واحدة، فوق طبقة التمويه دايماً */
 .post-stage {
   position: relative;
   z-index: 1;
@@ -271,19 +268,20 @@ body {
   position: relative;
   height: 100%;
   width: 100%;
+  background: #0a0a0a;
 }
 
 .post-img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* يخليها مرتبة */
+  object-fit: cover;
   display: block;
 }
 
-/* الأزرار الجانبية الزجاجية - عايمة فوق الصورة في الجوال، بمنتصف ارتفاعها */
+/* الأزرار الجانبية */
 .feed-side-actions {
   position: absolute;
-  right: 15px; /* وضعها دائماً على اليمين */
+  right: 16px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 100;
@@ -301,55 +299,60 @@ body {
 }
 
 .feed-action-btn { 
-  background: rgba(0, 0, 0, 0.5); 
-  border: 2px solid var(--main-gold); /* إطار ذهبي */
+  background: rgba(0, 0, 0, 0.6); 
+  border: 1.5px solid var(--main-gold); 
   backdrop-filter: blur(8px);
-  color: white; 
-  font-size: 22px; 
+  color: var(--main-gold); 
+  font-size: 20px; 
   cursor: pointer; 
   display: flex; 
   align-items: center; 
   justify-content: center; 
   border-radius: 50%; 
-  width: 52px; 
-  height: 52px; 
-  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  width: 50px; 
+  height: 50px; 
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.25s;
+}
+
+.feed-action-btn:hover {
+  transform: scale(1.06);
+  background: rgba(214, 197, 174, 0.15);
 }
 
 .feed-action-btn:active { 
-  transform: scale(0.85); 
+  transform: scale(0.88); 
 }
 
 .feed-action-label { 
   font-size: 12px;
-  font-weight: bold;
-  color: var(--main-gold); /* الأرقام تحت الأزرار ذهبية */
-  text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  font-weight: 700;
+  color: var(--main-gold);
+  text-shadow: 0 2px 6px rgba(0,0,0,0.9);
 }
 
 @keyframes pulseHeart { 
   0% { transform: scale(1); } 
-  50% { transform: scale(1.1); } 
+  50% { transform: scale(1.25); } 
   100% { transform: scale(1); } 
 }
+
 .feed-action-btn.liked {
   background: var(--main-gold);
   color: var(--bg-black);
 }
+
 .feed-action-btn.liked .icon-filled { 
-  animation: pulseHeart 0.3s ease; 
+  animation: pulseHeart 0.35s ease; 
+  color: var(--bg-black);
 }
 
 .icon-outlined, .icon-filled { 
   position: absolute; 
-  transition: opacity 0.3s, color 0.3s; 
+  transition: opacity 0.25s; 
 }
-.feed-action-btn i {
-  color: inherit; /* عشان يتبع لون الزر */
-}
+
 .icon-filled { 
   opacity: 0; 
-  color: var(--app-color); 
 }
 
 .feed-action-btn.liked .icon-outlined { 
@@ -364,18 +367,19 @@ body {
   position: absolute; 
   top: 50%;
   left: 50%;
-  font-size: 120px; 
+  font-size: 110px; 
   color: var(--app-color); 
   z-index: 10; 
   opacity: 0; 
   pointer-events: none; 
   transform: translate(-50%, -50%) scale(0.5); 
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+  filter: drop-shadow(0 8px 25px rgba(0,0,0,0.6));
 }
 
 .heart-animation.show { 
   opacity: 1; 
-  transform: translate(-50%, calc(-50% - 20px)) scale(1) rotate(-15deg); 
+  transform: translate(-50%, calc(-50% - 20px)) scale(1) rotate(-12deg); 
 }
 
 /* نافذة المشاركة السفلية */
@@ -383,13 +387,13 @@ body {
   position: absolute; 
   bottom: 0; 
   width: 100%; 
-  max-width: 100%; 
-  border-radius: 20px 20px 0 0; 
+  max-width: 480px; 
+  border-radius: 24px 24px 0 0; 
   margin: 0; 
-  padding-bottom: 40px; 
-  border: none; 
-  border-top: 1px solid #333; 
-  animation: slideUp 0.3s ease-out; 
+  padding-bottom: 35px; 
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  animation: slideUp 0.28s ease-out; 
 }
 
 @keyframes slideUp { 
@@ -400,7 +404,7 @@ body {
 .share-grid { 
   display: flex; 
   justify-content: space-around; 
-  margin-top: 25px; 
+  margin-top: 22px; 
 }
 
 .share-item { 
@@ -412,114 +416,119 @@ body {
   transition: transform 0.2s; 
 }
 
+.share-item:hover {
+  transform: translateY(-3px);
+}
+
 .share-item:active { 
-  transform: scale(0.9); 
+  transform: scale(0.92); 
 }
 
 .share-icon { 
-  width: 55px; 
-  height: 55px; 
-  background: #2a2a2a; 
+  width: 54px; 
+  height: 54px; 
+  background: #222; 
   border-radius: 50%; 
   display: flex; 
   align-items: center; 
   justify-content: center; 
-  font-size: 24px; 
+  font-size: 22px; 
   color: white; 
 }
 
 .share-item span { 
   font-size: 13px; 
-  font-family: 'Cairo', sans-serif; 
+  font-weight: 600;
 }
-
 
 /* ========================================
    تنسيقات الأقسام (المفضلات وسوي رسالتك) 
    ======================================== */
 #favTab, #createTab {
-  padding-top: 110px; /* لضمان عدم اختفائها تحت القائمة العلوية العائمة */
-  padding-bottom: 40px;
+  padding: 115px 16px 40px 16px;
   height: 100dvh;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  box-sizing: border-box;
 }
 
 .action-btn { 
   flex: 1; 
-  padding: 12px 5px; 
-  border-radius: 15px; 
+  padding: 13px 10px; 
+  border-radius: 14px; 
   border: none; 
   font-family: 'Tajawal', sans-serif; 
-  font-size: 14px; 
-  font-weight: bold; 
+  font-size: 15px; 
+  font-weight: 700; 
   cursor: pointer; 
-  transition: 0.3s; 
+  transition: all 0.25s ease; 
   display: flex; 
   justify-content: center; 
   align-items: center; 
-  gap: 5px; 
+  gap: 6px; 
   white-space: nowrap; 
 }
 
-.download-btn { background: rgba(255, 255, 255, 0.9); color: black; }
-.share-btn { background: var(--app-color-transparent); color: var(--app-color); border: 1px solid rgba(214, 197, 174, 0.5); }
-.like-btn { background: rgba(255, 255, 255, 0.1); color: white; border: 1px solid rgba(255,255,255,0.2); }
-.like-btn.liked { background: rgba(255, 59, 48, 0.2); color: #ff3b30; border-color: rgba(255, 59, 48, 0.5); }
+.action-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
 
 .favorites-grid { 
   display: grid; 
-  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); 
-  gap: 10px; 
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); 
+  gap: 12px; 
   width: 100%; 
-  max-width: 500px; 
+  max-width: 650px; 
 }
 
 .fav-item { 
   width: 100%; 
-  aspect-ratio: 1; 
+  aspect-ratio: 9/14; 
   object-fit: cover; 
-  border-radius: 15px; 
-  box-shadow: 0 5px 15px rgba(0,0,0,0.5); 
-  border: 2px solid rgba(255,255,255,0.1); 
-  transition: 0.3s; 
+  border-radius: 16px; 
+  border: 1px solid var(--border-subtle); 
+  transition: transform 0.25s, border-color 0.25s; 
   cursor: pointer; 
+}
+
+.fav-item:hover {
+  transform: scale(1.03);
+  border-color: var(--main-gold);
 }
 
 .empty-state { 
   text-align: center; 
-  color: #ccc; 
-  margin-top: 50px; 
+  color: #888; 
+  margin-top: 60px; 
   font-size: 16px; 
   grid-column: 1 / -1; 
 }
 
+/* بطاقة التصميم (سوي رسالتك) */
 .creator-card { 
-  background: rgba(0,0,0,0.5); 
-  backdrop-filter: blur(15px); 
-  padding: 15px; 
-  border-radius: 25px; 
+  background: var(--surface-dark); 
+  padding: 20px; 
+  border-radius: 24px; 
   width: 100%; 
-  max-width: 450px; 
-  border: 1px solid rgba(255,255,255,0.2); 
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
-  box-sizing: border-box; 
+  max-width: 440px; 
+  border: 1px solid var(--border-subtle); 
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6); 
 }
 
 .canvas-container { 
   position: relative; 
   width: 100%; 
-  border-radius: 15px; 
+  border-radius: 16px; 
   overflow: hidden; 
   touch-action: none; 
   background: #000; 
-  margin-bottom: 15px; 
+  margin-bottom: 16px; 
   display: flex; 
   justify-content: center; 
   align-items: center; 
   transition: aspect-ratio 0.3s ease; 
   aspect-ratio: 9/16; 
+  border: 1px solid rgba(255,255,255,0.08);
 } 
 
 .canvas-container > img#templateBg { 
@@ -531,8 +540,7 @@ body {
   user-select: none; 
   pointer-events: auto; 
   position: absolute; 
-  top: 0; 
-  left: 0; 
+  inset: 0;
   z-index: 0; 
   cursor: grab; 
 }
@@ -542,15 +550,15 @@ body {
   transform-origin: center center; 
   cursor: move; 
   user-select: none; 
-  z-index: 1; 
+  z-index: 2; 
   pointer-events: auto; 
   will-change: transform; 
 }
 
 .draggable-item.selected { 
-  border: 2px dashed var(--app-color); 
-  background: rgba(255,255,255,0.2); 
-  border-radius: 5px; 
+  outline: 2px dashed var(--app-color); 
+  outline-offset: 4px;
+  border-radius: 6px; 
 }
 
 .draggable-text { 
@@ -561,7 +569,7 @@ body {
   text-align: center; 
   white-space: pre-wrap; 
   padding: 5px; 
-  text-shadow: 0px 0px 5px rgba(0,0,0,0.8); 
+  text-shadow: 0px 2px 8px rgba(0,0,0,0.85); 
 }
 
 .draggable-img { 
@@ -569,12 +577,12 @@ body {
   display: block; 
 }
 
-/* الكتابة المباشرة على الصورة */
 .draggable-text[contenteditable="true"] {
   cursor: text;
-  outline: 2px dashed var(--app-color);
-  outline-offset: 4px;
-  min-width: 40px;
+  outline: 2px solid var(--app-color);
+  background: rgba(0,0,0,0.35);
+  border-radius: 6px;
+  min-width: 50px;
 }
 
 /* الأشكال */
@@ -590,44 +598,38 @@ body {
   border-radius: 50%;
   background: transparent !important;
   border: 6px solid var(--main-gold);
-  box-sizing: border-box;
 }
 
 /* صف اختيار الملصقات/الأشكال */
 .picker-row {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  background: rgba(255,255,255,0.05);
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 15px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
   padding: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
-.sticker-btn {
+.sticker-btn, .shape-swatch {
   width: 44px;
   height: 44px;
   font-size: 22px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
   border-radius: 12px;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: transform 0.15s, background 0.2s;
 }
 
-.shape-swatch {
-  width: 44px;
-  height: 44px;
-  background: rgba(255,255,255,0.08);
-  border: 1px solid rgba(255,255,255,0.15);
-  border-radius: 12px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.sticker-btn:hover, .shape-swatch:hover {
+  background: var(--main-gold-trans);
+  transform: scale(1.08);
 }
 
 .shape-preview {
@@ -639,7 +641,7 @@ body {
 .shape-preview.shape-circle { border-radius: 50%; }
 .shape-preview.shape-square { border-radius: 5px; }
 .shape-preview.shape-line { width: 24px; height: 4px; border-radius: 2px; }
-.shape-preview.shape-ring { border-radius: 50%; background: transparent; border: 3px solid var(--main-gold); box-sizing: border-box; }
+.shape-preview.shape-ring { border-radius: 50%; background: transparent; border: 3px solid var(--main-gold); }
 
 /* شبكة الخلفيات الجاهزة */
 .templates-grid {
@@ -660,9 +662,8 @@ body {
   transition: 0.2s;
 }
 
-.template-thumb:active {
+.template-thumb:hover {
   border-color: var(--main-gold);
-  transform: scale(0.95);
 }
 
 .buttons-row { 
@@ -676,51 +677,93 @@ body {
   flex: 1; 
   background: var(--app-color-transparent); 
   color: var(--app-color); 
-  border: 1px dashed rgba(214, 197, 174, 0.5); 
-  padding: 10px; 
-  border-radius: 10px; 
-  font-family: 'Tajawal'; 
+  border: 1px solid rgba(214, 197, 174, 0.35); 
+  padding: 10px 8px; 
+  border-radius: 12px; 
+  font-family: 'Tajawal', sans-serif; 
   font-size: 13px; 
-  font-weight: bold; 
+  font-weight: 700; 
   cursor: pointer; 
   text-align: center;
+  transition: all 0.2s ease;
+}
+
+.add-btn:hover {
+  background: rgba(214, 197, 174, 0.22);
+  border-color: var(--main-gold);
 }
 
 .tools-panel { 
-  background: rgba(255,255,255,0.05); 
-  padding: 15px; 
-  border-radius: 15px; 
-  margin-bottom: 10px; 
-  border: 1px solid rgba(255,255,255,0.1); 
+  background: rgba(255,255,255,0.03); 
+  padding: 14px; 
+  border-radius: 16px; 
+  margin-bottom: 12px; 
+  border: 1px solid var(--border-subtle); 
   display: flex; 
   flex-direction: column; 
   gap: 10px; 
 }
 
-.custom-input, .custom-select { 
+/* إصلاح شكل القائمة المنسدلة وإزالة السهم الافتراضي القبيح */
+.custom-input { 
   width: 100%; 
-  background: rgba(255,255,255,0.1); 
-  border: 1px solid rgba(255,255,255,0.3); 
+  background: rgba(255,255,255,0.07); 
+  border: 1px solid var(--border-subtle); 
   color: white; 
-  border-radius: 10px; 
-  padding: 10px; 
+  border-radius: 12px; 
+  padding: 11px 14px; 
   font-family: inherit; 
-  box-sizing: border-box; 
+  font-size: 14px;
   outline: none; 
   text-align: right;
+  transition: border-color 0.2s;
+}
+
+.custom-input:focus {
+  border-color: var(--main-gold);
+}
+
+.custom-select { 
+  width: 100%; 
+  background-color: #1a1a1a; 
+  border: 1px solid rgba(214, 197, 174, 0.35); 
+  color: var(--text-white); 
+  border-radius: 12px; 
+  padding: 11px 14px 11px 36px; 
+  font-family: 'Tajawal', sans-serif; 
+  font-size: 14px;
+  font-weight: 700;
+  outline: none; 
+  text-align: right;
+  cursor: pointer;
+  /* إخفاء سهم المتصفح الافتراضي واستبداله بسهم ذهبي مخصص */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23D6C5AE' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: left 14px center;
+  background-size: 15px;
+  transition: border-color 0.25s, background-color 0.25s;
+}
+
+.custom-select:hover, .custom-select:focus {
+  border-color: var(--main-gold);
+  background-color: #222222;
 }
 
 .custom-select option { 
-  background: #333; 
+  background: #1a1a1a; 
   color: white; 
+  padding: 10px;
 }
 
 .slider-container { 
   display: flex; 
   align-items: center; 
   gap: 10px; 
-  background: rgba(0,0,0,0.3); 
-  padding: 8px 10px; 
+  background: rgba(0,0,0,0.4); 
+  padding: 8px 12px; 
   border-radius: 10px; 
 }
 
@@ -734,50 +777,51 @@ body {
 input[type=range] { 
   flex: 1; 
   accent-color: var(--app-color); 
+  cursor: pointer;
 }
 
 .delete-btn { 
-  background: rgba(255, 59, 48, 0.2); 
-  color: #ff3b30; 
-  border: 1px solid rgba(255, 59, 48, 0.5); 
+  background: rgba(255, 59, 48, 0.15); 
+  color: #ff453a; 
+  border: 1px solid rgba(255, 59, 48, 0.4); 
   padding: 10px; 
-  border-radius: 10px; 
-  font-family: 'Tajawal'; 
-  font-weight: bold; 
+  border-radius: 12px; 
+  font-family: 'Tajawal', sans-serif; 
+  font-weight: 700; 
   cursor: pointer; 
   width: 100%; 
+  transition: background 0.2s;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 59, 48, 0.25);
 }
 
 /* النوافذ والإشعارات */
 .modal-overlay { 
   position: fixed; 
-  top: 0; 
-  left: 0; 
-  width: 100%; 
-  height: 100%; 
-  background: rgba(0,0,0,0.8); 
+  inset: 0;
+  background: rgba(0,0,0,0.85); 
   display: none; 
   justify-content: center; 
   align-items: center; 
   z-index: 200; 
-  backdrop-filter: blur(8px); 
+  backdrop-filter: blur(6px); 
 }
 
 .modal-content { 
-  background: rgba(20,20,20,0.95); 
-  backdrop-filter: blur(20px); 
-  border: 1px solid rgba(255,255,255,0.2); 
-  border-radius: 25px; 
-  padding: 20px; 
+  background: #141414; 
+  border: 1px solid var(--border-subtle); 
+  border-radius: 24px; 
+  padding: 22px; 
   width: 90%; 
-  max-width: 350px; 
+  max-width: 360px; 
   text-align: center; 
-  box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
-  transform: scale(0.8); 
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7); 
+  transform: scale(0.9); 
   opacity: 0; 
-  transition: 0.4s; 
+  transition: 0.3s ease; 
   position: relative; 
-  box-sizing: border-box; 
 }
 
 .modal-content.show-modal { 
@@ -787,25 +831,39 @@ input[type=range] {
 
 .close-modal { 
   position: absolute; 
-  top: 15px; 
-  right: 15px; 
-  background: none; 
+  top: 16px; 
+  right: 16px; 
+  background: rgba(255,255,255,0.08); 
   border: none; 
   color: white; 
-  font-size: 20px; 
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 14px; 
   cursor: pointer; 
   z-index: 10; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .submit-btn {
-  background: var(--main-gold) !important;
-  color: #000 !important;
-  font-weight: bold;
+  background: var(--main-gold);
+  color: #000;
+  font-weight: 700;
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  width: 100%;
+  margin-top: 10px;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
 }
 
 #toast-container { 
   position: fixed; 
-  bottom: 20px; 
+  bottom: 24px; 
   left: 50%; 
   transform: translateX(-50%); 
   z-index: 1000; 
@@ -813,21 +871,23 @@ input[type=range] {
   flex-direction: column; 
   gap: 10px; 
   width: 90%; 
-  max-width: 300px;
+  max-width: 320px;
+  pointer-events: none;
 }
 
 .toast { 
-  background: rgba(255,255,255,0.95); 
-  color: black; 
+  background: #1e1e1e; 
+  color: var(--main-gold); 
+  border: 1px solid rgba(214, 197, 174, 0.4);
   padding: 12px 20px; 
-  border-radius: 20px; 
+  border-radius: 16px; 
   font-family: 'Tajawal', sans-serif; 
-  font-weight: bold; 
+  font-weight: 700; 
   font-size: 14px; 
-  box-shadow: 0 5px 20px rgba(0,0,0,0.4); 
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6); 
   opacity: 0; 
   transform: translateY(20px); 
-  transition: all 0.4s ease; 
+  transition: all 0.35s ease; 
   text-align: center; 
 }
 
@@ -835,39 +895,113 @@ input[type=range] {
   opacity: 1; 
   transform: translateY(0); 
 }
+
 /* =========================================================
-   تنسيقات الكمبيوتر (شاشات التيك توك) 
+   تنسيقات الكمبيوتر والشاشات الكبيرة (Desktop)
    ========================================================= */
 @media (min-width: 768px) {
+  #mainApp {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  /* القائمة الجانبية الثابتة على اليمين */
+  .header-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 270px;
+    height: 100vh;
+    background: #0a0a0a;
+    border-left: 1px solid var(--border-subtle);
+    padding: 32px 20px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    z-index: 200;
+    gap: 14px;
+  }
+
+  .desktop-logo {
+    display: block;
+  }
+
+  .header {
+    flex-direction: column;
+    width: 100%;
+    gap: 8px;
+    padding: 10px 0 0 0;
+  }
+
+  .nav-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid transparent;
+    color: #999;
+    text-align: right;
+    font-size: 16px;
+    padding: 14px 16px;
+    border-radius: 14px;
+  }
+
+  .nav-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #fff;
+  }
+
+  .nav-btn.active {
+    background: var(--main-gold-trans);
+    color: var(--main-gold);
+    border-color: rgba(214, 197, 174, 0.3);
+  }
+
+  .login-btn-desktop {
+    display: block !important;
+    width: 100%;
+    background-color: var(--app-color);
+    color: #000;
+    border: none;
+    padding: 13px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: 'Tajawal', sans-serif;
+    margin-top: auto;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+
+  .login-btn-desktop:hover {
+    background-color: var(--main-gold-dark);
+    transform: translateY(-1px);
+  }
+
+  /* ضبط مساحة المحتوى بجانب القائمة الجانبية */
+  .tab-content {
+    margin-right: 270px;
+    width: calc(100% - 270px);
+  }
+
   #todayTab {
     padding-top: 0 !important;
     height: 100vh;
   }
 
-
   .feed-container {
-    width: calc(100% - 280px);
-    margin-right: 280px;
+    width: 100%;
     height: 100vh;
-    overflow-y: scroll;
-    scroll-snap-type: y mandatory;
   }
 
   .post {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     padding: 20px;
-    box-sizing: border-box;
   }
 
-  /* الأزرار تطلع برا البطاقة كعمود مستقل، بمنتصف ارتفاع البطاقة بالضبط */
   .post-stage {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 18px;
+    gap: 20px;
     width: auto;
     height: auto;
   }
@@ -877,119 +1011,30 @@ input[type=range] {
     transform: none;
   }
 
-  /* البطاقة تاخذ حجم الفيديو الحقيقي (نسبة 9:16) */
   .post-card {
     width: auto;
-    height: 92vh;
+    height: 90vh;
     aspect-ratio: 9 / 16;
-    max-width: 420px;
-    border-radius: 25px;
+    max-width: 410px;
+    border-radius: 24px;
     overflow: hidden;
-    box-shadow:
-      0 0 40px rgba(0,0,0,0.5),
-      0 0 80px rgba(214,197,174,0.08);
-  }
-  #mainApp {
-    flex-direction: row; /* جعل العناصر بجانب بعضها */
-    align-items: flex-start;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
   }
 
-  /* تحويل القائمة العلوية إلى قائمة جانبية على اليمين */
-  .header-container {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 280px;
+  #favTab, #createTab {
+    padding: 40px 24px;
     height: 100vh;
-    background: linear-gradient(
-      180deg,
-      rgba(20,20,20,0.9),
-      rgba(20,20,20,0.6)
-    );
-    backdrop-filter: blur(15px);
-    border-left: 2px solid var(--main-gold-trans);
-    padding: 30px 20px;
-    box-sizing: border-box;
-    align-items: flex-start;
-    justify-content: flex-start;
-    z-index: 200;
   }
 
-  .desktop-logo {
-    display: block !important; /* إظهار اللوجو */
-  }
-
-  .header {
-    flex-direction: column; /* ترتيب الأزرار عمودياً */
-    width: 100%;
-    gap: 15px;
-    padding: 0;
-  }
-
-  .nav-btn {
-    width: 100%;
-    margin-bottom: 10px;
-    background: transparent;
-    border: none;
-    color: #888;
-    text-align: right;
-    font-size: 17px;
-    padding: 15px;
-    border-radius: 12px;
-  }
-
-.nav-btn:hover {
-  background: rgba(214, 197, 174, 0.08);
-}
-
-.nav-btn.active {
-    background: var(--main-gold-trans);
-    color: var(--main-gold);
-    border-right: 4px solid var(--main-gold);
-  }
-
-  /* زر تسجيل الدخول */
-  .login-btn-desktop {
-    display: block !important;
-    width: 100%;
-    background-color: var(--app-color);
-    color: white;
-    border: none;
-    padding: 12px;
-    border-radius: 5px;
-    font-size: 16px;
-    font-weight: bold;
-    font-family: 'Tajawal', sans-serif;
-    margin-top: 30px;
-    cursor: pointer;
-    transition: 0.3s;
-  }
-
-  .login-btn-desktop:hover {
-    background-color: #cbb89d;
-  }
-
-  /* دفع المحتوى لليسار عشان ما يجي تحت القائمة الجانبية */
-  .tab-content {
-    margin-right: 280px;
-    width: calc(100% - 280px);
-  }
-
-  /* تكبير حجم الرسالة لتناسب شاشة الكمبيوتر */
-  .card {
-    max-width: 500px;
-    padding: 20px;
-  }
-
-  .card img {
-    max-height: 70vh;
+  .creator-card {
+    max-width: 460px;
+    padding: 24px;
   }
 }
 </style>
 </head>
 <body>
-
-<div id="bg"></div>
 
 <div id="splashScreen">
   <img src="images/icon.png" alt="رسالة">
@@ -1016,32 +1061,31 @@ input[type=range] {
       <button class="nav-btn" id="navFav" onclick="switchTab('favTab', 'navFav')">❤️ مفضلتي</button>
     </div>
 
-    <button class="login-btn-desktop" style="display: none;">تسجيل الدخول</button>
+    <button class="login-btn-desktop" style="display: none;" onclick="showToast('ميزة تسجيل الدخول قريباً ✨')">تسجيل الدخول</button>
   </div>
 
   <div id="todayTab" class="tab-content active-tab">
-    <div class="feed-container" id="feed">
-      </div>
+    <div class="feed-container" id="feed"></div>
   </div>
 
   <div id="favTab" class="tab-content">
     <h3 style="color: var(--app-color); margin-top: 0; text-align: center;">رسائلك المفضلة 🤍</h3>
-    <p style="font-size: 12px; text-align: center; color: #ccc; margin-bottom: 15px;">اضغط على أي صورة للتفاعل معها</p>
+    <p style="font-size: 13px; text-align: center; color: #888; margin-bottom: 20px;">اضغط على أي صورة للتفاعل معها أو حفظها</p>
     <div class="favorites-grid" id="favoritesGrid"></div>
   </div>
 
   <div id="createTab" class="tab-content">
     <div class="creator-card">
-      <h3 style="margin-top: 0; text-align: center;">صمم رسالتك بنفسك ✨</h3>
+      <h3 style="margin-top: 0; margin-bottom: 16px; text-align: center; color: var(--main-gold);">صمم رسالتك بنفسك ✨</h3>
       
-      <select id="canvasSizeSelector" class="custom-select" style="margin-bottom: 15px;" onchange="changeCanvasSize()">
-        <option value="9/16" selected>📱 هاتف (ستوري/آيفون/جالاكسي)</option>
+      <select id="canvasSizeSelector" class="custom-select" style="margin-bottom: 12px;" onchange="changeCanvasSize()">
+        <option value="9/16" selected>📱 هاتف (ستوري / آيفون / جالاكسي)</option>
         <option value="1/1">⬜ مربع (بوست انستغرام)</option>
-        <option value="4/5">📄 عمودي (فيسبوك/انستغرام)</option>
-        <option value="16/9">💻 كمبيوتر (عرضي/يوتيوب)</option>
+        <option value="4/5">📄 عمودي (فيسبوك / انستغرام)</option>
+        <option value="16/9">💻 كمبيوتر (عرضي / يوتيوب)</option>
       </select>
 
-      <p style="font-size: 12px; text-align: center; color: #ccc; margin-bottom: 15px;">اسحب الخلفية لضبطها، وكبر بإصبعين ✌️</p>
+      <p style="font-size: 12px; text-align: center; color: #999; margin: 0 0 14px 0;">اسحب الخلفية لضبطها، وكبر العناصر بإصبعين ✌️</p>
       
       <div class="canvas-container" id="captureArea">
         <img src="images/template.jpg" id="templateBg" alt="خلفية">
@@ -1065,7 +1109,7 @@ input[type=range] {
         </label>
       </div>
 
-      <p style="font-size: 11px; text-align: center; color: #999; margin: -5px 0 10px;">💡 دبل كلك على أي نص بالصورة تقدر تكتب فيه مباشرة</p>
+      <p style="font-size: 11px; text-align: center; color: #777; margin: -2px 0 12px;">💡 انقر مرتين (دبل كلك) على أي نص للكتابة مباشرة</p>
 
       <div class="picker-row" id="stickerPicker" style="display:none;">
         <button class="sticker-btn" onclick="addSticker('✨')">✨</button>
@@ -1090,21 +1134,21 @@ input[type=range] {
       <div class="tools-panel" id="toolsPanel" style="display: none;">
         <div id="textToolsRow" style="display: flex; flex-direction: column; gap: 10px;">
           <textarea id="activeTextInput" class="custom-input" placeholder="اكتب رسالتك..." oninput="updateActiveElementText()" rows="2"></textarea>
-          <div class="actions-row" style="display:flex; justify-content:space-between; gap:8px;">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
             <select id="activeFont" class="custom-select" onchange="updateActiveElementText()">
-              <option value="Tajawal">تجوال</option>
-              <option value="Amiri">أميري</option>
-              <option value="Cairo">كايرو</option>
-              <option value="Reem Kufi">كوفي</option>
-              <option value="Almarai">المراعي</option>
-              <option value="Lalezar">لاله زار</option>
-              <option value="Changa">تشانجا</option>
+              <option value="Tajawal">خط تجوال</option>
+              <option value="Amiri">خط أميري</option>
+              <option value="Cairo">خط كايرو</option>
+              <option value="Reem Kufi">خط كوفي</option>
+              <option value="Almarai">خط المراعي</option>
+              <option value="Lalezar">خط لاله زار</option>
+              <option value="Changa">خط تشانجا</option>
             </select>
             <select id="activeColor" class="custom-select" onchange="updateActiveElementText()">
               <option value="#FFFFFF">أبيض</option>
               <option value="#000000">أسود</option>
-              <option value="#D6C5AE">بيج</option>
-              <option value="#FFD700">ذهبي</option>
+              <option value="#D6C5AE">بيج ذهبي</option>
+              <option value="#FFD700">ذهبي لامع</option>
               <option value="#8B4513">بني</option>
               <option value="#2F4F4F">رمادي غامق</option>
             </select>
@@ -1113,9 +1157,9 @@ input[type=range] {
 
         <div id="shapeToolsRow" style="display: none;">
           <select id="activeShapeColor" class="custom-select" onchange="updateActiveElementColor()">
-            <option value="#D6C5AE">بيج</option>
+            <option value="#D6C5AE">بيج ذهبي</option>
             <option value="#FFFFFF">أبيض</option>
-            <option value="#FFD700">ذهبي</option>
+            <option value="#FFD700">ذهبي لامع</option>
             <option value="#000000">أسود</option>
             <option value="#8B4513">بني</option>
             <option value="rgba(255,255,255,0.35)">شفاف فاتح</option>
@@ -1124,7 +1168,7 @@ input[type=range] {
         
         <div class="slider-container">
           <span>حجم:</span>
-          <input type="range" id="activeElementScale" min="0.1" max="5" step="0.05" value="1" oninput="updateActiveElementTransform()">
+          <input type="range" id="activeElementScale" min="0.2" max="5" step="0.05" value="1" oninput="updateActiveElementTransform()">
         </div>
         <div class="slider-container">
           <span>دوران:</span>
@@ -1139,11 +1183,11 @@ input[type=range] {
         <button class="delete-btn" onclick="deleteActiveElement()">🗑️ حذف العنصر المحدد</button>
       </div>
 
-      <div style="display: flex; gap: 10px; margin-top: 15px;">
-        <button class="action-btn" style="background: var(--app-color); color: #1a1a1a; flex: 1;" onclick="exportCustomImage()">
-          ⬇️ حفظ في الهاتف
+      <div style="display: flex; gap: 10px; margin-top: 14px;">
+        <button class="action-btn" style="background: var(--app-color); color: #111;" onclick="exportCustomImage()">
+          ⬇️ حفظ التصميم
         </button>
-        <button class="action-btn" style="background: var(--app-color-transparent); color: var(--app-color); border: 1px solid var(--app-color); flex: 1;" onclick="publishCustomImage()">
+        <button class="action-btn" style="background: var(--app-color-transparent); color: var(--app-color); border: 1px solid var(--app-color);" onclick="publishCustomImage()">
           📤 نشر في التطبيق
         </button>
       </div>
@@ -1151,14 +1195,16 @@ input[type=range] {
   </div>
 </div>
 
+<!-- نافذة الخلفيات الجاهزة -->
 <div class="modal-overlay" id="templatesModal" onclick="if(event.target===this) closeModal('templatesModal', 'templatesContent')">
-  <div class="modal-content" id="templatesContent" style="max-width: 380px; max-height: 80vh; display: flex; flex-direction: column;">
+  <div class="modal-content" id="templatesContent" style="max-width: 390px; max-height: 80vh; display: flex; flex-direction: column;">
     <button class="close-modal" onclick="closeModal('templatesModal', 'templatesContent')">✖</button>
-    <h3 style="margin-top: 0; text-align: center;">اختار خلفية جاهزة 🖼️</h3>
+    <h3 style="margin-top: 0; text-align: center; color: var(--main-gold);">اختر خلفية جاهزة 🖼️</h3>
     <div class="templates-grid" id="templatesGrid"></div>
   </div>
 </div>
 
+<!-- نافذة اقتراح رسالة -->
 <div class="modal-overlay" id="suggestModal" onclick="if(event.target===this) closeModal('suggestModal', 'suggestContent')">
   <div class="modal-content" id="suggestContent">
     <button class="close-modal" onclick="closeModal('suggestModal', 'suggestContent')">✖</button>
@@ -1168,16 +1214,16 @@ input[type=range] {
   </div>
 </div>
 
+<!-- نافذة عرض المفضلة -->
 <div class="modal-overlay" id="favViewModal" onclick="if(event.target===this) closeModal('favViewModal', 'favViewContent')">
-  <div class="modal-content" id="favViewContent" style="padding: 15px;">
+  <div class="modal-content" id="favViewContent" style="padding: 18px;">
     <button class="close-modal" onclick="closeModal('favViewModal', 'favViewContent')">✖</button>
-    <img id="favViewImage" src="" style="width: 100%; max-height: 50vh; object-fit: contain; border-radius: 15px; margin-bottom: 15px;">
+    <img id="favViewImage" src="" style="width: 100%; max-height: 52vh; object-fit: contain; border-radius: 14px; margin-bottom: 10px;">
     
-    <div style="display: flex; justify-content: center; gap: 25px; margin-top: 15px;">
-      
+    <div style="display: flex; justify-content: center; gap: 25px; margin-top: 12px;">
       <div class="feed-action-wrapper" style="gap: 5px;">
          <button class="feed-action-btn" onclick="removeFavoriteFromModal()">
-           <i class="fas fa-heart" style="color: var(--app-color);"></i>
+           <i class="fas fa-heart"></i>
          </button>
          <span class="feed-action-label" style="font-size: 11px;">إزالة</span>
       </div>
@@ -1195,24 +1241,24 @@ input[type=range] {
          </button>
          <span class="feed-action-label" style="font-size: 11px;">حفظ</span>
       </div>
-
     </div>
   </div>
 </div>
 
+<!-- نافذة المشاركة السفلية -->
 <div class="modal-overlay" id="shareSheetModal" onclick="if(event.target===this) closeModalSheet('shareSheetModal')">
   <div class="modal-content bottom-sheet-content" id="shareSheetContent" style="transform: translateY(0); opacity: 1;">
     <h3 style="margin-top: 0; font-family: 'Cairo', sans-serif;">مشاركة عبر</h3>
     <div class="share-grid">
       <div class="share-item" onclick="downloadFromSrc(currentShareImgSrc); closeModalSheet('shareSheetModal');">
-        <div class="share-icon" style="background: var(--app-color); color: #1a1a1a;"><i class="far fa-arrow-alt-circle-down"></i></div>
-        <span>حفظ للصورة</span>
+        <div class="share-icon" style="background: var(--app-color); color: #111;"><i class="far fa-arrow-alt-circle-down"></i></div>
+        <span>حفظ الصورة</span>
       </div>
       <div class="share-item" onclick="shareFromSrc(currentShareImgSrc); closeModalSheet('shareSheetModal');">
         <div class="share-icon"><i class="far fa-paper-plane"></i></div>
         <span>مشاركة سريعة</span>
       </div>
-      <div class="share-item" onclick="alert('جاري الفتح في واتساب...'); closeModalSheet('shareSheetModal');">
+      <div class="share-item" onclick="shareToWhatsApp(); closeModalSheet('shareSheetModal');">
         <div class="share-icon" style="background: #25D366;"><i class="fab fa-whatsapp"></i></div>
         <span>واتساب</span>
       </div>
@@ -1223,48 +1269,40 @@ input[type=range] {
 <script>
 // ================= المتغيرات الأساسية =================
 const images = [
-"images/1.jpg", "images/2.jpg", "images/3.jpg", "images/4.jpg",
-"images/5.jpg", "images/6.jpg", "images/7.jpg", "images/8.jpg",
-"images/9.jpg", "images/10.jpg", "images/11.jpg", "images/12.jpg",
-"images/13.jpg", "images/14.jpg", "images/15.jpg", "images/16.jpg",
-"images/17.jpg", "images/18.jpg", "images/19.jpg", "images/20.jpg",
-"images/21.jpg", "images/22.jpg", "images/23.jpg", "images/24.jpg",
-"images/25.jpg", "images/26.jpg", "images/27.jpg", "images/28.jpg",
-"images/29.jpg", "images/30.jpg", "images/31.jpg", "images/32.jpg",
-"images/33.jpg", "images/34.jpg", "images/35.jpg", "images/36.jpg",
-"images/37.jpg", "images/38.jpg", "images/39.jpg", "images/40.jpg",
-"images/41.jpg", "images/42.jpg", "images/43.jpg", "images/44.jpg"
+  "images/1.jpg", "images/2.jpg", "images/3.jpg", "images/4.jpg",
+  "images/5.jpg", "images/6.jpg", "images/7.jpg", "images/8.jpg",
+  "images/9.jpg", "images/10.jpg", "images/11.jpg", "images/12.jpg",
+  "images/13.jpg", "images/14.jpg", "images/15.jpg", "images/16.jpg",
+  "images/17.jpg", "images/18.jpg", "images/19.jpg", "images/20.jpg",
+  "images/21.jpg", "images/22.jpg", "images/23.jpg", "images/24.jpg",
+  "images/25.jpg", "images/26.jpg", "images/27.jpg", "images/28.jpg",
+  "images/29.jpg", "images/30.jpg", "images/31.jpg", "images/32.jpg",
+  "images/33.jpg", "images/34.jpg", "images/35.jpg", "images/36.jpg",
+  "images/37.jpg", "images/38.jpg", "images/39.jpg", "images/40.jpg",
+  "images/41.jpg", "images/42.jpg", "images/43.jpg", "images/44.jpg"
 ];
-const MAX_VIEWS = 3;
+
 const API_KEY = "3863ddcd-c4bc-4099-9148-d4344f98bdd2"; 
 let currentFavOpenIndex = null; 
 let currentShareImgSrc = "";
 
-// إشعار التوست
 function showToast(message) {
   let container = document.getElementById("toast-container");
-  
   if (!container) { 
     container = document.createElement("div"); 
     container.id = "toast-container"; 
     document.body.appendChild(container); 
   }
-  
   const toast = document.createElement("div"); 
   toast.className = "toast"; 
   toast.innerText = message; 
   container.appendChild(toast);
   
-  setTimeout(() => {
-    toast.classList.add("show");
-  }, 10);
-  
+  requestAnimationFrame(() => toast.classList.add("show"));
   setTimeout(() => { 
     toast.classList.remove("show"); 
-    setTimeout(() => {
-      toast.remove();
-    }, 400); 
-  }, 3000);
+    setTimeout(() => toast.remove(), 350); 
+  }, 2800);
 }
 
 // ================= نظام التشغيل والشعلة =================
@@ -1297,12 +1335,10 @@ function generateShuffledQuotes() {
 
 function getNextQuoteIndex() {
   let unseen = JSON.parse(localStorage.getItem("unseenQuotes")) || [];
-  
   if (unseen.length === 0) {
     generateShuffledQuotes();
     unseen = JSON.parse(localStorage.getItem("unseenQuotes"));
   }
-  
   let nextIndex = unseen.pop();
   localStorage.setItem("unseenQuotes", JSON.stringify(unseen));
   return nextIndex;
@@ -1315,7 +1351,6 @@ function updateStreak(todayStr) {
   if (lastVisit) {
     let yesterday = new Date(); 
     yesterday.setDate(yesterday.getDate() - 1);
-    
     if (lastVisit === yesterday.toDateString()) {
       streak++; 
     } else if (lastVisit !== todayStr) {
@@ -1333,7 +1368,6 @@ function updateStreak(todayStr) {
 function displayStreak() {
   let streak = parseInt(localStorage.getItem("streakCount") || "0");
   const badge = document.getElementById("streakBadge");
-  
   if (streak > 0) { 
     badge.style.display = "flex"; 
     document.getElementById("streakCount").innerText = streak; 
@@ -1345,15 +1379,12 @@ function showSplashScreen() {
   const splash = document.getElementById("splashScreen");
   
   overlay.style.opacity = "0";
-  
   setTimeout(() => {
     overlay.style.display = "none"; 
     splash.style.display = "flex"; 
     initApp(); 
-    setTimeout(() => {
-      splash.style.opacity = "1";
-    }, 50);
-  }, 500);
+    requestAnimationFrame(() => splash.style.opacity = "1");
+  }, 400);
   
   setTimeout(() => {
     splash.style.opacity = "0";
@@ -1362,12 +1393,11 @@ function showSplashScreen() {
       document.getElementById("mainApp").style.display = "flex";
       renderFeed(); 
       loadFavorites(); 
-    }, 500);
-  }, 2000);
+    }, 400);
+  }, 1500);
 }
 
-// ================= نظام التيك توك (رسالة اليوم) =================
-// سريع وسلس جداً
+// ================= نظام الفيد (رسالة اليوم) =================
 function renderFeed() {
   const feed = document.getElementById("feed");
   feed.innerHTML = "";
@@ -1379,11 +1409,10 @@ function renderFeed() {
     const isLiked = !!likedImages[index];
 
     post.innerHTML = `
-      <div class="post-bg-blur" style="background-image: url('${src}')"></div>
       <div class="post-stage">
         <div class="feed-side-actions">
           <div class="feed-action-wrapper">
-            <button class="feed-action-btn${isLiked ? ' liked' : ''}" onclick="toggleFeedLike(this, ${index})">
+            <button class="feed-action-btn${isLiked ? ' liked' : ''}" onclick="toggleFeedLike(this, ${index})" aria-label="إعجاب">
               <i class="far fa-heart icon-outlined"></i>
               <i class="fas fa-heart icon-filled"></i>
             </button>
@@ -1391,7 +1420,7 @@ function renderFeed() {
           </div>
 
           <div class="feed-action-wrapper">
-            <button class="feed-action-btn" onclick="openShareMenu('${src}')">
+            <button class="feed-action-btn" onclick="openShareMenu('${src}')" aria-label="مشاركة">
               <i class="fas fa-paper-plane"></i>
             </button>
             <span class="feed-action-label">نشر</span>
@@ -1399,7 +1428,7 @@ function renderFeed() {
         </div>
 
         <div class="post-card">
-          <img src="${src}" class="post-img">
+          <img src="${src}" class="post-img" loading="${index < 3 ? 'eager' : 'lazy'}" alt="رسالة اليوم">
           <i class="fas fa-heart heart-animation"></i>
         </div>
       </div>
@@ -1415,8 +1444,7 @@ function setupDoubleTap() {
   posts.forEach(post => {
     let lastClick = 0;
     post.addEventListener('click', function(e) {
-      if(e.target.closest('.feed-side-actions')) return;
-      
+      if (e.target.closest('.feed-side-actions')) return;
       let currentTime = new Date().getTime();
       let timeDiff = currentTime - lastClick;
       
@@ -1444,15 +1472,11 @@ function toggleFeedLike(btn, imgIndex) {
   
   if (!btn.classList.contains('liked')) {
     btn.classList.add('liked');
-    btn.querySelector('.icon-outlined').style.opacity = '0';
-    btn.querySelector('.icon-filled').style.opacity = '1';
     countSpan.innerText = (count + 0.1).toFixed(1) + 'K';
     likedImages[imgIndex] = true;
     showToast("تم الحفظ في المفضلة 🤍");
   } else {
     btn.classList.remove('liked');
-    btn.querySelector('.icon-outlined').style.opacity = '1';
-    btn.querySelector('.icon-filled').style.opacity = '0';
     countSpan.innerText = (count - 0.1).toFixed(1) + 'K';
     delete likedImages[imgIndex];
   }
@@ -1466,40 +1490,34 @@ function openShareMenu(src) {
   document.getElementById('shareSheetModal').style.display = "flex"; 
 }
 
+function shareToWhatsApp() {
+  const text = encodeURIComponent("رسالة اليوم لك ✨\n" + window.location.href);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+}
+
 // ================= التنقل والنوافذ =================
 function switchTab(tabId, btnId) {
-  document.querySelectorAll('.tab-content').forEach(t => {
-    t.classList.remove('active-tab');
-  });
-  
-  document.querySelectorAll('.nav-btn').forEach(b => {
-    b.classList.remove('active');
-  });
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-tab'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   
   document.getElementById(tabId).classList.add('active-tab');
   document.getElementById(btnId).classList.add('active');
   
-  if (tabId === 'favTab') {
-    loadFavorites();
-  }
+  if (tabId === 'favTab') loadFavorites();
 }
 
 function showModal(modalId, contentId) { 
   const modal = document.getElementById(modalId); 
   const content = document.getElementById(contentId); 
   modal.style.display = "flex"; 
-  setTimeout(() => { 
-    content.classList.add("show-modal"); 
-  }, 50); 
+  setTimeout(() => content.classList.add("show-modal"), 20); 
 }
 
 function closeModal(modalId, contentId) { 
   const modal = document.getElementById(modalId); 
   const content = document.getElementById(contentId); 
   content.classList.remove("show-modal"); 
-  setTimeout(() => { 
-    modal.style.display = "none"; 
-  }, 400); 
+  setTimeout(() => modal.style.display = "none", 300); 
 }
 
 function closeModalSheet(modalId) { 
@@ -1509,7 +1527,7 @@ function closeModalSheet(modalId) {
 function downloadFromSrc(src) { 
   const link = document.createElement('a'); 
   link.href = src; 
-  link.download = 'رسالة.jpg'; 
+  link.download = 'رسالة_اليوم.jpg'; 
   document.body.appendChild(link); 
   link.click(); 
   document.body.removeChild(link); 
@@ -1528,23 +1546,24 @@ async function shareFromSrc(src) {
         text: 'حبيت أشاركك هالرسالة اللطيفة ✨', 
         files: [file] 
       }); 
-    } else { 
+    } else if (navigator.share) { 
       await navigator.share({ 
         title: 'رسالة اليوم', 
         text: 'شوف موقع رسالة اليوم ✨', 
         url: window.location.href 
       }); 
+    } else {
+      downloadFromSrc(src);
     }
   } catch (err) { 
-    showToast("مشاركة غير مدعومة هنا 😢"); 
+    showToast("تم إلغاء المشاركة"); 
   }
 }
 
-// ================= نظام المفضلات الأصلي =================
+// ================= نظام المفضلات =================
 function loadFavorites() {
   const grid = document.getElementById("favoritesGrid"); 
   grid.innerHTML = "";
-  
   let likedImages = JSON.parse(localStorage.getItem("likedImages")) || {}; 
   let keys = Object.keys(likedImages);
   
@@ -1557,9 +1576,8 @@ function loadFavorites() {
     let img = document.createElement("img"); 
     img.src = images[parseInt(indexStr)]; 
     img.className = "fav-item";
-    img.onclick = () => {
-      openFavoriteModal(indexStr);
-    }; 
+    img.loading = "lazy";
+    img.onclick = () => openFavoriteModal(indexStr); 
     grid.appendChild(img);
   });
 }
@@ -1574,10 +1592,8 @@ function removeFavoriteFromModal() {
   if (currentFavOpenIndex !== null) {
     let likedImages = JSON.parse(localStorage.getItem("likedImages")) || {}; 
     delete likedImages[currentFavOpenIndex];
-    
     localStorage.setItem("likedImages", JSON.stringify(likedImages)); 
     showToast("تمت الإزالة من المفضلة 🗑️");
-    
     closeModal('favViewModal', 'favViewContent'); 
     loadFavorites(); 
     renderFeed(); 
@@ -1586,10 +1602,7 @@ function removeFavoriteFromModal() {
 
 async function sendQuoteToEmail() { 
   const userText = document.getElementById("userQuote").value; 
-  
-  if (userText.trim() === "") {
-    return showToast("الرجاء كتابة الرسالة ✍️"); 
-  }
+  if (userText.trim() === "") return showToast("الرجاء كتابة الرسالة ✍️"); 
   
   const btn = document.getElementById("submitQuoteBtn"); 
   btn.innerText = "جاري الإرسال ⏳..."; 
@@ -1605,26 +1618,25 @@ async function sendQuoteToEmail() {
         message: userText 
       }) 
     }); 
-    
     const result = await response.json(); 
-    
     if (result.success) { 
       showToast("تم الإرسال بنجاح! شكراً 🤍"); 
       closeModal('suggestModal', 'suggestContent'); 
       document.getElementById("userQuote").value = ""; 
     } 
   } catch (error) { 
-    showToast("تأكد من اتصالك 🌐"); 
+    showToast("تأكد من اتصالك بالإنترنت 🌐"); 
   } 
   
   btn.innerText = "إرسال الرسالة 🚀"; 
   btn.disabled = false; 
 }
 
-// ================= نظام "سوي رسالتك" المطور الأصلي (بدون حذف) =================
+// ================= نظام "سوي رسالتك" المطور =================
 const captureArea = document.getElementById("captureArea");
 const templateBg = document.getElementById("templateBg");
 let elementCounter = 0;
+let zIndexCounter = 5;
 let activeElement = null;
 let initialDistance = null;
 let initialScale = 1;
@@ -1651,9 +1663,7 @@ function changeBackground(event) {
   }
 }
 
-// ================= خلفيات جاهزة =================
 let templatesLoaded = false;
-
 function toggleTemplatesGallery() {
   if (!templatesLoaded) {
     const grid = document.getElementById("templatesGrid");
@@ -1684,11 +1694,13 @@ function addOverlayImage(event) {
     const reader = new FileReader();
     reader.onload = function(e) {
       elementCounter++;
+      zIndexCounter++;
       const newImg = document.createElement("img");
       newImg.className = "draggable-item draggable-img";
       newImg.id = "dynElem_" + elementCounter;
       newImg.src = e.target.result;
       newImg.setAttribute("draggable", "false"); 
+      newImg.style.zIndex = zIndexCounter;
       
       newImg.dataset.scale = "1"; 
       newImg.dataset.rotation = "0"; 
@@ -1708,10 +1720,12 @@ function addOverlayImage(event) {
 
 function addNewText() {
   elementCounter++;
+  zIndexCounter++;
   const newText = document.createElement("div");
   newText.className = "draggable-item draggable-text";
   newText.id = "dynElem_" + elementCounter;
-  newText.innerText = "اكتب هنا...";
+  newText.innerText = "اكتب رسالتك هنا...";
+  newText.style.zIndex = zIndexCounter;
   
   newText.dataset.scale = "1"; 
   newText.dataset.rotation = "0"; 
@@ -1722,20 +1736,36 @@ function addNewText() {
   newText.style.left = "50%"; 
   newText.style.transform = `translate(-50%, -50%) scale(1) rotate(0deg)`;
   
+  newText.addEventListener("dblclick", () => enableInlineEdit(newText));
+  
   captureArea.appendChild(newText);
   selectElement(newText);
-  enableInlineEdit(newText, true);
 }
 
-// ================= ملصقات (إيموجي) =================
+function enableInlineEdit(el, selectAll = false) {
+  el.contentEditable = "true";
+  el.focus();
+  if (selectAll) {
+    document.execCommand('selectAll', false, null);
+  }
+  el.oninput = () => {
+    document.getElementById("activeTextInput").value = el.innerText;
+  };
+  el.onblur = () => {
+    el.contentEditable = "false";
+  };
+}
+
 function addSticker(emoji) {
   elementCounter++;
+  zIndexCounter++;
   const sticker = document.createElement("div");
   sticker.className = "draggable-item draggable-text draggable-sticker";
   sticker.id = "dynElem_" + elementCounter;
   sticker.innerText = emoji;
-  sticker.style.fontSize = "60px";
+  sticker.style.fontSize = "56px";
   sticker.style.textShadow = "none";
+  sticker.style.zIndex = zIndexCounter;
 
   sticker.dataset.scale = "1"; 
   sticker.dataset.rotation = "0"; 
@@ -1751,12 +1781,14 @@ function addSticker(emoji) {
   hidePickers();
 }
 
-// ================= أشكال =================
 function addShape(type) {
   elementCounter++;
+  zIndexCounter++;
   const shape = document.createElement("div");
   shape.className = "draggable-item draggable-shape shape-" + type;
   shape.id = "dynElem_" + elementCounter;
+  shape.dataset.shapeType = type;
+  shape.style.zIndex = zIndexCounter;
 
   shape.dataset.scale = "1"; 
   shape.dataset.rotation = "0"; 
@@ -1788,10 +1820,9 @@ function selectElement(el) {
   if (activeElement && activeElement !== templateBg) {
     activeElement.classList.remove("selected");
   }
-  
   activeElement = el;
   
-  if(el !== templateBg) {
+  if (el !== templateBg) {
     el.classList.add("selected");
   }
   
@@ -1802,17 +1833,20 @@ function selectElement(el) {
     document.getElementById("activeElementScale").value = el.dataset.scale || 1;
     document.getElementById("activeElementRotation").value = el.dataset.rotation || 0;
     
-    if (el.classList.contains("draggable-text")) {
-      document.getElementById("textToolsRow").style.display = "flex"; 
+    const isText = el.classList.contains("draggable-text") && !el.classList.contains("draggable-sticker");
+    const isShape = el.classList.contains("draggable-shape");
+
+    document.getElementById("textToolsRow").style.display = isText ? "flex" : "none";
+    document.getElementById("shapeToolsRow").style.display = isShape ? "block" : "none";
+
+    if (isText) {
       document.getElementById("activeTextInput").value = el.innerText;
-    } else { 
-      document.getElementById("textToolsRow").style.display = "none"; 
     }
   }
 }
 
 captureArea.addEventListener('click', (e) => {
-  if (e.target.id === 'captureArea') {
+  if (e.target.id === 'captureArea' || e.target.id === 'templateBg') {
     if (activeElement && activeElement !== templateBg) {
       activeElement.classList.remove("selected");
     }
@@ -1822,29 +1856,45 @@ captureArea.addEventListener('click', (e) => {
 });
 
 function updateActiveElementText() {
-  if (!activeElement || !activeElement.classList.contains("draggable-text")) {
-    return;
-  }
+  if (!activeElement || !activeElement.classList.contains("draggable-text")) return;
   activeElement.innerText = document.getElementById("activeTextInput").value;
   activeElement.style.fontFamily = document.getElementById("activeFont").value;
   activeElement.style.color = document.getElementById("activeColor").value;
 }
 
+function updateActiveElementColor() {
+  if (!activeElement || !activeElement.classList.contains("draggable-shape")) return;
+  const color = document.getElementById("activeShapeColor").value;
+  if (activeElement.dataset.shapeType === 'ring') {
+    activeElement.style.borderColor = color;
+  } else {
+    activeElement.style.background = color;
+  }
+}
+
 function updateActiveElementTransform() {
-    if (!activeElement || activeElement === templateBg) {
-      return;
-    }
-    
-    let scale = parseFloat(document.getElementById("activeElementScale").value);
-    let rotation = parseFloat(document.getElementById("activeElementRotation").value);
-    
-    activeElement.dataset.scale = scale; 
-    activeElement.dataset.rotation = rotation;
-    
-    let cx = activeElement.dataset.x || 0; 
-    let cy = activeElement.dataset.y || 0;
-    
-    activeElement.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px)) scale(${scale}) rotate(${rotation}deg)`;
+  if (!activeElement || activeElement === templateBg) return;
+  let scale = parseFloat(document.getElementById("activeElementScale").value);
+  let rotation = parseFloat(document.getElementById("activeElementRotation").value);
+  
+  activeElement.dataset.scale = scale; 
+  activeElement.dataset.rotation = rotation;
+  
+  let cx = activeElement.dataset.x || 0; 
+  let cy = activeElement.dataset.y || 0;
+  activeElement.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px)) scale(${scale}) rotate(${rotation}deg)`;
+}
+
+function bringToFront() {
+  if (!activeElement || activeElement === templateBg) return;
+  zIndexCounter++;
+  activeElement.style.zIndex = zIndexCounter;
+}
+
+function sendToBack() {
+  if (!activeElement || activeElement === templateBg) return;
+  let currentZ = parseInt(activeElement.style.zIndex || 2);
+  activeElement.style.zIndex = Math.max(1, currentZ - 1);
 }
 
 function deleteActiveElement() {
@@ -1855,7 +1905,7 @@ function deleteActiveElement() {
   }
 }
 
-// السحب الشامل (للنصوص، الصور، وللخلفية)
+// السحب والتحريك
 captureArea.addEventListener("touchstart", dragStart, {passive: false});
 captureArea.addEventListener("touchend", dragEnd, false);
 captureArea.addEventListener("touchmove", drag, {passive: false});
@@ -1865,6 +1915,7 @@ captureArea.addEventListener("mousemove", drag, false);
 captureArea.addEventListener("mouseleave", dragEnd, false);
 
 function dragStart(e) { 
+  if (e.target.isContentEditable) return;
   if (e.target.classList.contains('draggable-item') || e.target.id === 'templateBg') { 
     selectElement(e.target);
     
@@ -1874,74 +1925,65 @@ function dragStart(e) {
     } else {
       let xOffset = 0;
       let yOffset = 0;
-      
       if (e.target !== templateBg) {
         xOffset = parseFloat(activeElement.dataset.x) || 0;
         yOffset = parseFloat(activeElement.dataset.y) || 0;
       }
-      
       initialX = (e.type.includes("touch") ? e.touches[0].clientX : e.clientX) - xOffset; 
       initialY = (e.type.includes("touch") ? e.touches[0].clientY : e.clientY) - yOffset; 
     }
   } 
 }
 
-function dragEnd(e) { 
+function dragEnd() { 
   initialDistance = null; 
 }
 
 function drag(e) {
   if (activeElement && (e.type.includes("mouse") ? e.buttons === 1 : true)) {
+    if (activeElement.isContentEditable) return;
     e.preventDefault();
     
     if (activeElement.id === 'templateBg') {
-        let currentX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
-        let currentY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
-        
-        let dx = currentX - initialX; 
-        let dy = currentY - initialY;
-        
-        let rect = captureArea.getBoundingClientRect();
-        
-        bgPosX -= (dx / rect.width) * 100;
-        bgPosY -= (dy / rect.height) * 100;
-        
-        bgPosX = Math.max(0, Math.min(100, bgPosX));
-        bgPosY = Math.max(0, Math.min(100, bgPosY));
-        
-        activeElement.style.objectPosition = `${bgPosX}% ${bgPosY}%`;
-        
-        initialX = currentX; 
-        initialY = currentY;
+      let currentX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
+      let currentY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
+      
+      let dx = currentX - initialX; 
+      let dy = currentY - initialY;
+      let rect = captureArea.getBoundingClientRect();
+      
+      bgPosX = Math.max(0, Math.min(100, bgPosX - (dx / rect.width) * 100));
+      bgPosY = Math.max(0, Math.min(100, bgPosY - (dy / rect.height) * 100));
+      activeElement.style.objectPosition = `${bgPosX}% ${bgPosY}%`;
+      
+      initialX = currentX; 
+      initialY = currentY;
     } else {
-        let rot = activeElement.dataset.rotation || 0; 
+      let rot = activeElement.dataset.rotation || 0; 
+      if (e.touches && e.touches.length === 2 && initialDistance) {
+        let currentDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+        let scale = Math.max(0.2, Math.min(5, initialScale * (currentDistance / initialDistance)));
         
-        if (e.touches && e.touches.length === 2 && initialDistance) {
-          let currentDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-          let scale = initialScale * (currentDistance / initialDistance);
-          
-          activeElement.dataset.scale = scale; 
-          document.getElementById("activeElementScale").value = scale;
-          
-          let cx = activeElement.dataset.x || 0; 
-          let cy = activeElement.dataset.y || 0;
-          
-          activeElement.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px)) scale(${scale}) rotate(${rot}deg)`;
-        } else if (!e.touches || e.touches.length === 1) {
-          let currentX = (e.type.includes("touch") ? e.touches[0].clientX : e.clientX) - initialX; 
-          let currentY = (e.type.includes("touch") ? e.touches[0].clientY : e.clientY) - initialY; 
-          
-          activeElement.dataset.x = currentX; 
-          activeElement.dataset.y = currentY;
-          
-          let scale = activeElement.dataset.scale || 1;
-          activeElement.style.transform = `translate(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px)) scale(${scale}) rotate(${rot}deg)`;
-        }
+        activeElement.dataset.scale = scale; 
+        document.getElementById("activeElementScale").value = scale;
+        
+        let cx = activeElement.dataset.x || 0; 
+        let cy = activeElement.dataset.y || 0;
+        activeElement.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px)) scale(${scale}) rotate(${rot}deg)`;
+      } else if (!e.touches || e.touches.length === 1) {
+        let currentX = (e.type.includes("touch") ? e.touches[0].clientX : e.clientX) - initialX; 
+        let currentY = (e.type.includes("touch") ? e.touches[0].clientY : e.clientY) - initialY; 
+        
+        activeElement.dataset.x = currentX; 
+        activeElement.dataset.y = currentY;
+        let scale = activeElement.dataset.scale || 1;
+        activeElement.style.transform = `translate(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px)) scale(${scale}) rotate(${rot}deg)`;
+      }
     }
   }
 }
 
-// ================= دوال التحميل والنشر المطورة =================
+// ================= دوال التحميل والنشر =================
 function exportCustomImage() {
   const btn = document.querySelector('.creator-card .action-btn:nth-child(1)');
   const originalText = btn.innerHTML;
@@ -1949,21 +1991,24 @@ function exportCustomImage() {
   btn.innerHTML = "جاري التجهيز ⏳..."; 
   btn.disabled = true;
   
-  if(activeElement && activeElement !== templateBg) {
+  if (activeElement && activeElement !== templateBg) {
     activeElement.classList.remove("selected");
   }
 
-  html2canvas(captureArea, { scale: 3, useCORS: true }).then(canvas => {
-    if(activeElement && activeElement !== templateBg) {
+  html2canvas(captureArea, { scale: 3, useCORS: true, backgroundColor: "#000000" }).then(canvas => {
+    if (activeElement && activeElement !== templateBg) {
       activeElement.classList.add("selected");
     }
-    
     const link = document.createElement('a'); 
     link.download = 'رسالتي_الخاصة.jpg'; 
-    link.href = canvas.toDataURL('image/jpeg', 0.9);
+    link.href = canvas.toDataURL('image/jpeg', 0.92);
     link.click(); 
     
-    showToast("تم حفظ تصميمك بنجاح في المعرض! 🎉"); 
+    showToast("تم حفظ تصميمك بنجاح! 🎉"); 
+    btn.innerHTML = originalText; 
+    btn.disabled = false;
+  }).catch(() => {
+    showToast("حدث خطأ أثناء الحفظ");
     btn.innerHTML = originalText; 
     btn.disabled = false;
   });
@@ -1976,16 +2021,15 @@ function publishCustomImage() {
   btn.innerHTML = "جاري النشر ⏳..."; 
   btn.disabled = true;
   
-  if(activeElement && activeElement !== templateBg) {
+  if (activeElement && activeElement !== templateBg) {
     activeElement.classList.remove("selected");
   }
   
-  // محاكاة عملية رفع الصورة والنشر على التطبيق
   setTimeout(() => {
     showToast("تم نشر رسالتك بنجاح! 🌟 ستظهر قريباً في قسم رسالة اليوم.");
     btn.innerHTML = originalText;
     btn.disabled = false;
-  }, 1500);
+  }, 1200);
 }
 
 window.addEventListener('DOMContentLoaded', addNewText);
