@@ -10,12 +10,12 @@
 <link rel="apple-touch-icon" href="images/icon.png">
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Amiri&family=Tajawal:wght@400;500;700;900&family=Almarai:wght@400;700&family=Reem+Kufi&family=Lalezar&family=Changa:wght@400;700&display=swap" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
 <style>
 /* ========================================
-   متغيرات الألوان والتصميم
+   متغيرات الألوان والهوية البصرية
    ======================================== */
 :root {
   --main-gold: #D6C5AE;
@@ -23,7 +23,7 @@
   --main-gold-trans: rgba(214, 197, 174, 0.12);
   --bg-black: #000000;
   --surface-dark: #111111;
-  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-subtle: rgba(214, 197, 174, 0.18);
   --text-white: #ffffff;
   --app-color: var(--main-gold);
   --app-color-transparent: var(--main-gold-trans);
@@ -42,10 +42,10 @@ body {
   overflow: hidden;
 }
 
-/* شريط تمرير أنيق ومخصص */
+/* شريط تمرير ذهبي أنيق */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
@@ -77,11 +77,11 @@ body {
   height: 105px; 
   border-radius: 26px; 
   box-shadow: 0 12px 35px rgba(214, 197, 174, 0.15); 
-  border: 1px solid var(--main-gold-trans);
+  border: 1px solid var(--border-subtle);
 }
 
 .start-btn { 
-  padding: 16px 44px; 
+  padding: 15px 44px; 
   font-size: 18px; 
   font-weight: 700;
   font-family: 'Tajawal', sans-serif; 
@@ -91,6 +91,9 @@ body {
   color: var(--main-gold); 
   cursor: pointer; 
   transition: all 0.25s ease; 
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .start-btn:hover {
@@ -137,7 +140,7 @@ body {
   flex-direction: column; 
   align-items: center; 
   padding: 14px 0 10px 0; 
-  background: linear-gradient(to bottom, rgba(0,0,0,0.92) 60%, transparent); 
+  background: linear-gradient(to bottom, rgba(0,0,0,0.94) 65%, transparent); 
   position: fixed; 
   top: 0; 
   left: 0;
@@ -147,27 +150,81 @@ body {
   width: 100%; 
 }
 
+/* تصميم الشعار الاحترافي على نمط أيقونة التطبيق */
 .desktop-logo {
   display: none;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding-bottom: 16px;
+  width: 100%;
+  border-bottom: 1px solid rgba(214, 197, 174, 0.12);
+}
+
+.brand-emblem {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, rgba(214, 197, 174, 0.22), rgba(214, 197, 174, 0.04));
+  border: 1px solid rgba(214, 197, 174, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--main-gold);
+  font-size: 19px;
+  box-shadow: 0 4px 15px rgba(214, 197, 174, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.brand-text-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-title {
   font-family: 'Tajawal', sans-serif;
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 900;
-  margin-bottom: 10px;
-  letter-spacing: -0.5px;
+  color: #fff;
+  letter-spacing: -0.3px;
+}
+
+.brand-title span {
+  color: var(--main-gold);
+}
+
+.brand-subtitle {
+  font-size: 11px;
+  color: #888;
+  font-weight: 600;
 }
 
 .streak-badge { 
-  background: rgba(15, 15, 15, 0.85); 
+  background: rgba(18, 18, 18, 0.9); 
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(214, 197, 174, 0.4); 
+  border: 1px solid rgba(214, 197, 174, 0.35); 
   color: var(--app-color); 
-  padding: 5px 16px; 
+  padding: 6px 16px; 
   border-radius: 50px; 
   font-size: 13px; 
   font-weight: 700; 
   display: flex; 
   align-items: center; 
-  gap: 6px; 
+  gap: 8px; 
+}
+
+.streak-badge i {
+  color: var(--main-gold);
+  font-size: 14px;
 }
 
 .header { 
@@ -188,9 +245,9 @@ body {
 .nav-btn { 
   white-space: nowrap; 
   flex-shrink: 0; 
-  background: rgba(20, 20, 20, 0.75); 
-  border: 1px solid var(--border-subtle); 
-  color: #ccc; 
+  background: rgba(20, 20, 20, 0.8); 
+  border: 1px solid rgba(255,255,255,0.1); 
+  color: #aaa; 
   padding: 9px 16px; 
   border-radius: 50px; 
   font-family: 'Tajawal', sans-serif; 
@@ -199,6 +256,14 @@ body {
   cursor: pointer; 
   transition: all 0.25s ease; 
   backdrop-filter: blur(10px); 
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn i {
+  font-size: 14px;
+  transition: transform 0.2s;
 }
 
 .nav-btn.active { 
@@ -220,7 +285,7 @@ body {
 }
 
 /* ========================================
-   تنسيقات الفيد العمودي (رسالة اليوم) - خلفية سوداء صافية
+   تنسيقات الفيد العمودي (رسالة اليوم)
    ======================================== */
 #todayTab { 
   padding: 0; 
@@ -299,7 +364,7 @@ body {
 }
 
 .feed-action-btn { 
-  background: rgba(0, 0, 0, 0.6); 
+  background: rgba(0, 0, 0, 0.65); 
   border: 1.5px solid var(--main-gold); 
   backdrop-filter: blur(8px);
   color: var(--main-gold); 
@@ -420,10 +485,6 @@ body {
   transform: translateY(-3px);
 }
 
-.share-item:active { 
-  transform: scale(0.92); 
-}
-
 .share-icon { 
   width: 54px; 
   height: 54px; 
@@ -432,8 +493,9 @@ body {
   display: flex; 
   align-items: center; 
   justify-content: center; 
-  font-size: 22px; 
-  color: white; 
+  font-size: 20px; 
+  color: var(--main-gold); 
+  border: 1px solid var(--border-subtle);
 }
 
 .share-item span { 
@@ -451,6 +513,19 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
+.section-title {
+  color: var(--app-color);
+  margin: 0 0 6px 0;
+  text-align: center;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
 .action-btn { 
   flex: 1; 
   padding: 13px 10px; 
@@ -464,7 +539,7 @@ body {
   display: flex; 
   justify-content: center; 
   align-items: center; 
-  gap: 6px; 
+  gap: 8px; 
   white-space: nowrap; 
 }
 
@@ -500,8 +575,17 @@ body {
   text-align: center; 
   color: #888; 
   margin-top: 60px; 
-  font-size: 16px; 
+  font-size: 15px; 
   grid-column: 1 / -1; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-state i {
+  font-size: 36px;
+  color: rgba(214, 197, 174, 0.3);
 }
 
 /* بطاقة التصميم (سوي رسالتك) */
@@ -528,7 +612,7 @@ body {
   align-items: center; 
   transition: aspect-ratio 0.3s ease; 
   aspect-ratio: 9/16; 
-  border: 1px solid rgba(255,255,255,0.08);
+  border: 1px solid rgba(214, 197, 174, 0.2);
 } 
 
 .canvas-container > img#templateBg { 
@@ -553,12 +637,47 @@ body {
   z-index: 2; 
   pointer-events: auto; 
   will-change: transform; 
+  padding: 6px;
 }
 
+/* إطار التحديد مع مقابض التحكم المباشر بالماوس والأصابع */
 .draggable-item.selected { 
-  outline: 2px dashed var(--app-color); 
-  outline-offset: 4px;
-  border-radius: 6px; 
+  outline: 1.5px dashed var(--app-color); 
+  border-radius: 8px; 
+}
+
+.transform-handle {
+  display: none;
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background: var(--main-gold);
+  color: #000;
+  border-radius: 50%;
+  font-size: 11px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6);
+  z-index: 10;
+  border: 2px solid #000;
+}
+
+.draggable-item.selected .transform-handle {
+  display: flex;
+}
+
+/* مقبض التكبير والتصغير (الزاوية السفلية اليسرى) */
+.handle-scale {
+  bottom: -12px;
+  left: -12px;
+  cursor: nwse-resize;
+}
+
+/* مقبض التدوير (الزاوية العلوية اليسرى) */
+.handle-rotate {
+  top: -12px;
+  left: -12px;
+  cursor: grab;
 }
 
 .draggable-text { 
@@ -568,21 +687,64 @@ body {
   font-family: 'Amiri', serif;
   text-align: center; 
   white-space: pre-wrap; 
-  padding: 5px; 
   text-shadow: 0px 2px 8px rgba(0,0,0,0.85); 
+}
+
+.draggable-sticker-icon {
+  color: var(--main-gold);
+  font-size: 54px;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,0.6));
 }
 
 .draggable-img { 
   max-width: 150px; 
   display: block; 
+  pointer-events: none;
 }
 
 .draggable-text[contenteditable="true"] {
   cursor: text;
   outline: 2px solid var(--app-color);
-  background: rgba(0,0,0,0.35);
+  background: rgba(0,0,0,0.45);
   border-radius: 6px;
-  min-width: 50px;
+  min-width: 60px;
+}
+
+/* سلة المهملات التفاعلية داخل اللوحة عند السحب */
+.trash-drop-zone {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s, background 0.2s, border-color 0.2s;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+}
+
+.trash-drop-zone.visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.trash-drop-zone.danger {
+  background: #ff3b30;
+  border-color: #ff3b30;
+  color: #fff;
+  transform: translateX(-50%) translateY(0) scale(1.22);
+  box-shadow: 0 0 25px rgba(255, 59, 48, 0.6);
 }
 
 /* الأشكال */
@@ -600,13 +762,13 @@ body {
   border: 6px solid var(--main-gold);
 }
 
-/* صف اختيار الملصقات/الأشكال */
+/* صف اختيار الرموز والأشكال */
 .picker-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  background: rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.03);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   padding: 10px;
@@ -616,9 +778,10 @@ body {
 .sticker-btn, .shape-swatch {
   width: 44px;
   height: 44px;
-  font-size: 22px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
+  font-size: 19px;
+  color: var(--main-gold);
+  background: rgba(214, 197, 174, 0.08);
+  border: 1px solid rgba(214, 197, 174, 0.2);
   border-radius: 12px;
   cursor: pointer;
   display: flex;
@@ -628,14 +791,14 @@ body {
 }
 
 .sticker-btn:hover, .shape-swatch:hover {
-  background: var(--main-gold-trans);
+  background: rgba(214, 197, 174, 0.22);
   transform: scale(1.08);
 }
 
 .shape-preview {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   background: var(--main-gold);
 }
 .shape-preview.shape-circle { border-radius: 50%; }
@@ -677,7 +840,7 @@ body {
   flex: 1; 
   background: var(--app-color-transparent); 
   color: var(--app-color); 
-  border: 1px solid rgba(214, 197, 174, 0.35); 
+  border: 1px solid rgba(214, 197, 174, 0.3); 
   padding: 10px 8px; 
   border-radius: 12px; 
   font-family: 'Tajawal', sans-serif; 
@@ -686,6 +849,10 @@ body {
   cursor: pointer; 
   text-align: center;
   transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
 }
 
 .add-btn:hover {
@@ -704,7 +871,6 @@ body {
   gap: 10px; 
 }
 
-/* إصلاح شكل القائمة المنسدلة وإزالة السهم الافتراضي القبيح */
 .custom-input { 
   width: 100%; 
   background: rgba(255,255,255,0.07); 
@@ -725,7 +891,7 @@ body {
 
 .custom-select { 
   width: 100%; 
-  background-color: #1a1a1a; 
+  background-color: #181818; 
   border: 1px solid rgba(214, 197, 174, 0.35); 
   color: var(--text-white); 
   border-radius: 12px; 
@@ -736,7 +902,6 @@ body {
   outline: none; 
   text-align: right;
   cursor: pointer;
-  /* إخفاء سهم المتصفح الافتراضي واستبداله بسهم ذهبي مخصص */
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -749,52 +914,12 @@ body {
 
 .custom-select:hover, .custom-select:focus {
   border-color: var(--main-gold);
-  background-color: #222222;
+  background-color: #202020;
 }
 
 .custom-select option { 
-  background: #1a1a1a; 
+  background: #181818; 
   color: white; 
-  padding: 10px;
-}
-
-.slider-container { 
-  display: flex; 
-  align-items: center; 
-  gap: 10px; 
-  background: rgba(0,0,0,0.4); 
-  padding: 8px 12px; 
-  border-radius: 10px; 
-}
-
-.slider-container span { 
-  font-size: 12px; 
-  white-space: nowrap; 
-  color: #ccc; 
-  min-width: 40px;
-}
-
-input[type=range] { 
-  flex: 1; 
-  accent-color: var(--app-color); 
-  cursor: pointer;
-}
-
-.delete-btn { 
-  background: rgba(255, 59, 48, 0.15); 
-  color: #ff453a; 
-  border: 1px solid rgba(255, 59, 48, 0.4); 
-  padding: 10px; 
-  border-radius: 12px; 
-  font-family: 'Tajawal', sans-serif; 
-  font-weight: 700; 
-  cursor: pointer; 
-  width: 100%; 
-  transition: background 0.2s;
-}
-
-.delete-btn:hover {
-  background: rgba(255, 59, 48, 0.25);
 }
 
 /* النوافذ والإشعارات */
@@ -835,7 +960,7 @@ input[type=range] {
   right: 16px; 
   background: rgba(255,255,255,0.08); 
   border: none; 
-  color: white; 
+  color: var(--main-gold); 
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -876,7 +1001,7 @@ input[type=range] {
 }
 
 .toast { 
-  background: #1e1e1e; 
+  background: #181818; 
   color: var(--main-gold); 
   border: 1px solid rgba(214, 197, 174, 0.4);
   padding: 12px 20px; 
@@ -889,6 +1014,10 @@ input[type=range] {
   transform: translateY(20px); 
   transition: all 0.35s ease; 
   text-align: center; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 
 .toast.show { 
@@ -905,7 +1034,6 @@ input[type=range] {
     align-items: flex-start;
   }
 
-  /* القائمة الجانبية الثابتة على اليمين */
   .header-container {
     position: fixed;
     top: 0;
@@ -914,8 +1042,8 @@ input[type=range] {
     width: 270px;
     height: 100vh;
     background: #0a0a0a;
-    border-left: 1px solid var(--border-subtle);
-    padding: 32px 20px;
+    border-left: 1px solid rgba(214, 197, 174, 0.14);
+    padding: 28px 20px;
     align-items: flex-start;
     justify-content: flex-start;
     z-index: 200;
@@ -923,14 +1051,14 @@ input[type=range] {
   }
 
   .desktop-logo {
-    display: block;
+    display: flex;
   }
 
   .header {
     flex-direction: column;
     width: 100%;
     gap: 8px;
-    padding: 10px 0 0 0;
+    padding: 6px 0 0 0;
   }
 
   .nav-btn {
@@ -956,7 +1084,10 @@ input[type=range] {
   }
 
   .login-btn-desktop {
-    display: block !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     width: 100%;
     background-color: var(--app-color);
     color: #000;
@@ -976,7 +1107,6 @@ input[type=range] {
     transform: translateY(-1px);
   }
 
-  /* ضبط مساحة المحتوى بجانب القائمة الجانبية */
   .tab-content {
     margin-right: 270px;
     width: calc(100% - 270px);
@@ -1023,7 +1153,7 @@ input[type=range] {
   }
 
   #favTab, #createTab {
-    padding: 40px 24px;
+    padding: 36px 24px;
     height: 100vh;
   }
 
@@ -1042,88 +1172,132 @@ input[type=range] {
 
 <div class="overlay" id="overlay">
   <img src="images/icon.png" alt="رسالة" class="start-icon">
-  <button class="start-btn" onclick="showSplashScreen()">اضغط لتبدأ</button>
+  <button class="start-btn" onclick="showSplashScreen()">
+    <span>اضغط لتبدأ</span>
+    <i class="fas fa-arrow-left"></i>
+  </button>
 </div>
 
 <div id="mainApp">
   <div class="header-container">
+    <!-- الشعار المصمم على نمط أيقونة التطبيق -->
     <div class="desktop-logo">
-      <span style="color: var(--app-color)">رسالة</span> اليوم ✨
+      <div class="brand-emblem">
+        <img src="images/icon.png" alt="شعار" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\'fas fa-feather-pointed\'></i>'">
+      </div>
+      <div class="brand-text-wrap">
+        <div class="brand-title"><span>رسالة</span> اليوم</div>
+        <div class="brand-subtitle">إلهامٌ يتجدد كل يوم</div>
+      </div>
     </div>
 
     <div class="streak-badge" id="streakBadge" style="display: none;">
-      🔥 <span id="streakCount">0</span> أيام متتالية
+      <i class="fas fa-fire"></i>
+      <span><span id="streakCount">0</span> أيام متتالية</span>
     </div>
 
     <div class="header">
-      <button class="nav-btn active" id="navToday" onclick="switchTab('todayTab', 'navToday')">🏠 رسالة اليوم</button>
-      <button class="nav-btn" id="navCreate" onclick="switchTab('createTab', 'navCreate')">✍️ سوي رسالتك</button>
-      <button class="nav-btn" id="navFav" onclick="switchTab('favTab', 'navFav')">❤️ مفضلتي</button>
+      <button class="nav-btn active" id="navToday" onclick="switchTab('todayTab', 'navToday')">
+        <i class="fas fa-compass"></i>
+        <span>رسالة اليوم</span>
+      </button>
+      <button class="nav-btn" id="navCreate" onclick="switchTab('createTab', 'navCreate')">
+        <i class="fas fa-pen-nib"></i>
+        <span>سوي رسالتك</span>
+      </button>
+      <button class="nav-btn" id="navFav" onclick="switchTab('favTab', 'navFav')">
+        <i class="fas fa-bookmark"></i>
+        <span>مفضلتي</span>
+      </button>
     </div>
 
-    <button class="login-btn-desktop" style="display: none;" onclick="showToast('ميزة تسجيل الدخول قريباً ✨')">تسجيل الدخول</button>
+    <button class="login-btn-desktop" style="display: none;" onclick="showToast('ميزة تسجيل الدخول قريباً')">
+      <i class="fas fa-user"></i>
+      <span>تسجيل الدخول</span>
+    </button>
   </div>
 
+  <!-- قسم رسالة اليوم -->
   <div id="todayTab" class="tab-content active-tab">
     <div class="feed-container" id="feed"></div>
   </div>
 
+  <!-- قسم مفضلتي -->
   <div id="favTab" class="tab-content">
-    <h3 style="color: var(--app-color); margin-top: 0; text-align: center;">رسائلك المفضلة 🤍</h3>
-    <p style="font-size: 13px; text-align: center; color: #888; margin-bottom: 20px;">اضغط على أي صورة للتفاعل معها أو حفظها</p>
+    <h3 class="section-title"><i class="fas fa-bookmark"></i> رسائلك المفضلة</h3>
+    <p style="font-size: 13px; text-align: center; color: #888; margin: 0 0 20px 0;">اضغط على أي بطاقة لعرضها أو حفظها</p>
     <div class="favorites-grid" id="favoritesGrid"></div>
   </div>
 
+  <!-- قسم سوي رسالتك -->
   <div id="createTab" class="tab-content">
     <div class="creator-card">
-      <h3 style="margin-top: 0; margin-bottom: 16px; text-align: center; color: var(--main-gold);">صمم رسالتك بنفسك ✨</h3>
+      <h3 class="section-title" style="margin-bottom: 16px;"><i class="fas fa-wand-magic-sparkles"></i> صمم رسالتك بنفسك</h3>
       
       <select id="canvasSizeSelector" class="custom-select" style="margin-bottom: 12px;" onchange="changeCanvasSize()">
-        <option value="9/16" selected>📱 هاتف (ستوري / آيفون / جالاكسي)</option>
-        <option value="1/1">⬜ مربع (بوست انستغرام)</option>
-        <option value="4/5">📄 عمودي (فيسبوك / انستغرام)</option>
-        <option value="16/9">💻 كمبيوتر (عرضي / يوتيوب)</option>
+        <option value="9/16" selected>مقاس الهاتف (ستوري 9:16)</option>
+        <option value="1/1">مقاس مربع (انستغرام 1:1)</option>
+        <option value="4/5">مقاس عمودي (منشور 4:5)</option>
+        <option value="16/9">مقاس عرضي (كمبيوتر 16:9)</option>
       </select>
 
-      <p style="font-size: 12px; text-align: center; color: #999; margin: 0 0 14px 0;">اسحب الخلفية لضبطها، وكبر العناصر بإصبعين ✌️</p>
+      <p style="font-size: 12px; text-align: center; color: #888; margin: 0 0 14px 0;">
+        اسحب الزوايا أو استخدم عجلة الماوس والأصابع للتكبير والتدوير، واسحب للأسفل للحذف
+      </p>
       
       <div class="canvas-container" id="captureArea">
         <img src="images/template.jpg" id="templateBg" alt="خلفية">
+        <!-- سلة المهملات التفاعلية -->
+        <div class="trash-drop-zone" id="trashDropZone">
+          <i class="fas fa-trash-can"></i>
+        </div>
       </div>
 
       <div class="buttons-row">
-        <button class="add-btn" onclick="toggleTemplatesGallery()">🖼️ خلفيات جاهزة</button>
+        <button class="add-btn" onclick="toggleTemplatesGallery()">
+          <i class="fas fa-images"></i> خلفيات جاهزة
+        </button>
         <label class="add-btn">
-          ⬆️ رفع خلفية
+          <i class="fas fa-cloud-arrow-up"></i> رفع خلفية
           <input type="file" style="display:none" accept="image/*" onchange="changeBackground(event)">
         </label>
       </div>
 
       <div class="buttons-row">
-        <button class="add-btn" onclick="addNewText()">✍️ نص</button>
-        <button class="add-btn" onclick="togglePicker('stickerPicker')">✨ ملصق</button>
-        <button class="add-btn" onclick="togglePicker('shapePicker')">🔺 شكل</button>
+        <button class="add-btn" onclick="addNewText()">
+          <i class="fas fa-font"></i> نص
+        </button>
+        <button class="add-btn" onclick="togglePicker('stickerPicker')">
+          <i class="fas fa-icons"></i> رمز
+        </button>
+        <button class="add-btn" onclick="togglePicker('shapePicker')">
+          <i class="fas fa-shapes"></i> شكل
+        </button>
         <label class="add-btn">
-          ➕ صورة
+          <i class="fas fa-image"></i> صورة
           <input type="file" style="display:none" accept="image/*" onchange="addOverlayImage(event)">
         </label>
       </div>
 
-      <p style="font-size: 11px; text-align: center; color: #777; margin: -2px 0 12px;">💡 انقر مرتين (دبل كلك) على أي نص للكتابة مباشرة</p>
+      <p style="font-size: 11px; text-align: center; color: #666; margin: -2px 0 12px;">
+        <i class="fas fa-circle-info"></i> انقر مرتين على أي نص للكتابة مباشرة داخل التصميم
+      </p>
 
+      <!-- قائمة الرموز الاحترافية على نمط الهوية البصرية -->
       <div class="picker-row" id="stickerPicker" style="display:none;">
-        <button class="sticker-btn" onclick="addSticker('✨')">✨</button>
-        <button class="sticker-btn" onclick="addSticker('🤍')">🤍</button>
-        <button class="sticker-btn" onclick="addSticker('💛')">💛</button>
-        <button class="sticker-btn" onclick="addSticker('🌙')">🌙</button>
-        <button class="sticker-btn" onclick="addSticker('⭐')">⭐</button>
-        <button class="sticker-btn" onclick="addSticker('🕊️')">🕊️</button>
-        <button class="sticker-btn" onclick="addSticker('🌸')">🌸</button>
-        <button class="sticker-btn" onclick="addSticker('🔥')">🔥</button>
-        <button class="sticker-btn" onclick="addSticker('💫')">💫</button>
-        <button class="sticker-btn" onclick="addSticker('📿')">📿</button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-feather-pointed')"><i class="fas fa-feather-pointed"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-heart')"><i class="fas fa-heart"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-moon')"><i class="fas fa-moon"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-star')"><i class="fas fa-star"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-sun')"><i class="fas fa-sun"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-dove')"><i class="fas fa-dove"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-spa')"><i class="fas fa-spa"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-crown')"><i class="fas fa-crown"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-quote-right')"><i class="fas fa-quote-right"></i></button>
+        <button class="sticker-btn" onclick="addIconSticker('fa-sparkles')"><i class="fas fa-wand-magic-sparkles"></i></button>
       </div>
 
+      <!-- قائمة الأشكال الهندسية -->
       <div class="picker-row" id="shapePicker" style="display:none;">
         <button class="shape-swatch" onclick="addShape('circle')"><span class="shape-preview shape-circle"></span></button>
         <button class="shape-swatch" onclick="addShape('square')"><span class="shape-preview shape-square"></span></button>
@@ -1131,6 +1305,7 @@ input[type=range] {
         <button class="shape-swatch" onclick="addShape('ring')"><span class="shape-preview shape-ring"></span></button>
       </div>
 
+      <!-- لوحة خصائص العنصر المحدد (بدون أشرطة الحجم والدوران والحذف) -->
       <div class="tools-panel" id="toolsPanel" style="display: none;">
         <div id="textToolsRow" style="display: flex; flex-direction: column; gap: 10px;">
           <textarea id="activeTextInput" class="custom-input" placeholder="اكتب رسالتك..." oninput="updateActiveElementText()" rows="2"></textarea>
@@ -1165,30 +1340,23 @@ input[type=range] {
             <option value="rgba(255,255,255,0.35)">شفاف فاتح</option>
           </select>
         </div>
-        
-        <div class="slider-container">
-          <span>حجم:</span>
-          <input type="range" id="activeElementScale" min="0.2" max="5" step="0.05" value="1" oninput="updateActiveElementTransform()">
-        </div>
-        <div class="slider-container">
-          <span>دوران:</span>
-          <input type="range" id="activeElementRotation" min="-180" max="180" step="1" value="0" oninput="updateActiveElementTransform()">
-        </div>
 
         <div style="display:flex; gap: 8px;">
-          <button class="add-btn" style="flex:1;" onclick="bringToFront()">⬆️ للأمام</button>
-          <button class="add-btn" style="flex:1;" onclick="sendToBack()">⬇️ للخلف</button>
+          <button class="add-btn" style="flex:1;" onclick="bringToFront()">
+            <i class="fas fa-arrow-up"></i> للأمام
+          </button>
+          <button class="add-btn" style="flex:1;" onclick="sendToBack()">
+            <i class="fas fa-arrow-down"></i> للخلف
+          </button>
         </div>
-
-        <button class="delete-btn" onclick="deleteActiveElement()">🗑️ حذف العنصر المحدد</button>
       </div>
 
       <div style="display: flex; gap: 10px; margin-top: 14px;">
         <button class="action-btn" style="background: var(--app-color); color: #111;" onclick="exportCustomImage()">
-          ⬇️ حفظ التصميم
+          <i class="fas fa-download"></i> حفظ التصميم
         </button>
         <button class="action-btn" style="background: var(--app-color-transparent); color: var(--app-color); border: 1px solid var(--app-color);" onclick="publishCustomImage()">
-          📤 نشر في التطبيق
+          <i class="fas fa-paper-plane"></i> نشر في التطبيق
         </button>
       </div>
     </div>
@@ -1198,8 +1366,8 @@ input[type=range] {
 <!-- نافذة الخلفيات الجاهزة -->
 <div class="modal-overlay" id="templatesModal" onclick="if(event.target===this) closeModal('templatesModal', 'templatesContent')">
   <div class="modal-content" id="templatesContent" style="max-width: 390px; max-height: 80vh; display: flex; flex-direction: column;">
-    <button class="close-modal" onclick="closeModal('templatesModal', 'templatesContent')">✖</button>
-    <h3 style="margin-top: 0; text-align: center; color: var(--main-gold);">اختر خلفية جاهزة 🖼️</h3>
+    <button class="close-modal" onclick="closeModal('templatesModal', 'templatesContent')"><i class="fas fa-xmark"></i></button>
+    <h3 class="section-title" style="margin-bottom: 14px;"><i class="fas fa-images"></i> اختر خلفية جاهزة</h3>
     <div class="templates-grid" id="templatesGrid"></div>
   </div>
 </div>
@@ -1207,37 +1375,39 @@ input[type=range] {
 <!-- نافذة اقتراح رسالة -->
 <div class="modal-overlay" id="suggestModal" onclick="if(event.target===this) closeModal('suggestModal', 'suggestContent')">
   <div class="modal-content" id="suggestContent">
-    <button class="close-modal" onclick="closeModal('suggestModal', 'suggestContent')">✖</button>
-    <h3>لديك رسالة جميلة؟ ✨</h3>
+    <button class="close-modal" onclick="closeModal('suggestModal', 'suggestContent')"><i class="fas fa-xmark"></i></button>
+    <h3 class="section-title" style="margin-bottom: 12px;"><i class="fas fa-feather-pointed"></i> لديك رسالة جميلة؟</h3>
     <textarea id="userQuote" class="custom-input" placeholder="اكتب رسالتك هنا..." rows="3"></textarea>
-    <button id="submitQuoteBtn" class="submit-btn" onclick="sendQuoteToEmail()">إرسال الرسالة 🚀</button>
+    <button id="submitQuoteBtn" class="submit-btn" onclick="sendQuoteToEmail()">
+      <i class="fas fa-paper-plane"></i> إرسال الرسالة
+    </button>
   </div>
 </div>
 
 <!-- نافذة عرض المفضلة -->
 <div class="modal-overlay" id="favViewModal" onclick="if(event.target===this) closeModal('favViewModal', 'favViewContent')">
   <div class="modal-content" id="favViewContent" style="padding: 18px;">
-    <button class="close-modal" onclick="closeModal('favViewModal', 'favViewContent')">✖</button>
+    <button class="close-modal" onclick="closeModal('favViewModal', 'favViewContent')"><i class="fas fa-xmark"></i></button>
     <img id="favViewImage" src="" style="width: 100%; max-height: 52vh; object-fit: contain; border-radius: 14px; margin-bottom: 10px;">
     
     <div style="display: flex; justify-content: center; gap: 25px; margin-top: 12px;">
       <div class="feed-action-wrapper" style="gap: 5px;">
          <button class="feed-action-btn" onclick="removeFavoriteFromModal()">
-           <i class="fas fa-heart"></i>
+           <i class="fas fa-trash-can"></i>
          </button>
          <span class="feed-action-label" style="font-size: 11px;">إزالة</span>
       </div>
 
       <div class="feed-action-wrapper" style="gap: 5px;">
          <button class="feed-action-btn" onclick="shareFromSrc(document.getElementById('favViewImage').src)">
-           <i class="far fa-paper-plane"></i>
+           <i class="fas fa-paper-plane"></i>
          </button>
          <span class="feed-action-label" style="font-size: 11px;">مشاركة</span>
       </div>
 
       <div class="feed-action-wrapper" style="gap: 5px;">
          <button class="feed-action-btn" onclick="downloadFromSrc(document.getElementById('favViewImage').src)">
-           <i class="far fa-arrow-alt-circle-down"></i>
+           <i class="fas fa-download"></i>
          </button>
          <span class="feed-action-label" style="font-size: 11px;">حفظ</span>
       </div>
@@ -1248,18 +1418,18 @@ input[type=range] {
 <!-- نافذة المشاركة السفلية -->
 <div class="modal-overlay" id="shareSheetModal" onclick="if(event.target===this) closeModalSheet('shareSheetModal')">
   <div class="modal-content bottom-sheet-content" id="shareSheetContent" style="transform: translateY(0); opacity: 1;">
-    <h3 style="margin-top: 0; font-family: 'Cairo', sans-serif;">مشاركة عبر</h3>
+    <h3 class="section-title"><i class="fas fa-share-nodes"></i> مشاركة عبر</h3>
     <div class="share-grid">
       <div class="share-item" onclick="downloadFromSrc(currentShareImgSrc); closeModalSheet('shareSheetModal');">
-        <div class="share-icon" style="background: var(--app-color); color: #111;"><i class="far fa-arrow-alt-circle-down"></i></div>
+        <div class="share-icon" style="background: var(--app-color); color: #111;"><i class="fas fa-download"></i></div>
         <span>حفظ الصورة</span>
       </div>
       <div class="share-item" onclick="shareFromSrc(currentShareImgSrc); closeModalSheet('shareSheetModal');">
-        <div class="share-icon"><i class="far fa-paper-plane"></i></div>
+        <div class="share-icon"><i class="fas fa-paper-plane"></i></div>
         <span>مشاركة سريعة</span>
       </div>
       <div class="share-item" onclick="shareToWhatsApp(); closeModalSheet('shareSheetModal');">
-        <div class="share-icon" style="background: #25D366;"><i class="fab fa-whatsapp"></i></div>
+        <div class="share-icon" style="background: #25D366; color: #fff; border: none;"><i class="fab fa-whatsapp"></i></div>
         <span>واتساب</span>
       </div>
     </div>
@@ -1295,7 +1465,7 @@ function showToast(message) {
   }
   const toast = document.createElement("div"); 
   toast.className = "toast"; 
-  toast.innerText = message; 
+  toast.innerHTML = `<i class="fas fa-circle-check"></i> <span>${message}</span>`; 
   container.appendChild(toast);
   
   requestAnimationFrame(() => toast.classList.add("show"));
@@ -1474,7 +1644,7 @@ function toggleFeedLike(btn, imgIndex) {
     btn.classList.add('liked');
     countSpan.innerText = (count + 0.1).toFixed(1) + 'K';
     likedImages[imgIndex] = true;
-    showToast("تم الحفظ في المفضلة 🤍");
+    showToast("تم الحفظ في المفضلة");
   } else {
     btn.classList.remove('liked');
     countSpan.innerText = (count - 0.1).toFixed(1) + 'K';
@@ -1491,7 +1661,7 @@ function openShareMenu(src) {
 }
 
 function shareToWhatsApp() {
-  const text = encodeURIComponent("رسالة اليوم لك ✨\n" + window.location.href);
+  const text = encodeURIComponent("رسالة اليوم لك\n" + window.location.href);
   window.open(`https://wa.me/?text=${text}`, '_blank');
 }
 
@@ -1531,7 +1701,7 @@ function downloadFromSrc(src) {
   document.body.appendChild(link); 
   link.click(); 
   document.body.removeChild(link); 
-  showToast("بدأ التحميل 📥"); 
+  showToast("بدأ التحميل"); 
 }
 
 async function shareFromSrc(src) {
@@ -1543,13 +1713,13 @@ async function shareFromSrc(src) {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { 
       await navigator.share({ 
         title: 'رسالة اليوم', 
-        text: 'حبيت أشاركك هالرسالة اللطيفة ✨', 
+        text: 'حبيت أشاركك هالرسالة اللطيفة', 
         files: [file] 
       }); 
     } else if (navigator.share) { 
       await navigator.share({ 
         title: 'رسالة اليوم', 
-        text: 'شوف موقع رسالة اليوم ✨', 
+        text: 'شوف موقع رسالة اليوم', 
         url: window.location.href 
       }); 
     } else {
@@ -1568,7 +1738,7 @@ function loadFavorites() {
   let keys = Object.keys(likedImages);
   
   if (keys.length === 0) { 
-    grid.innerHTML = "<div class='empty-state'>لا يوجد رسائل مفضلة حتى الآن 💔</div>"; 
+    grid.innerHTML = "<div class='empty-state'><i class='far fa-bookmark'></i><span>لا يوجد رسائل مفضلة حتى الآن</span></div>"; 
     return; 
   }
   
@@ -1593,7 +1763,7 @@ function removeFavoriteFromModal() {
     let likedImages = JSON.parse(localStorage.getItem("likedImages")) || {}; 
     delete likedImages[currentFavOpenIndex];
     localStorage.setItem("likedImages", JSON.stringify(likedImages)); 
-    showToast("تمت الإزالة من المفضلة 🗑️");
+    showToast("تمت الإزالة من المفضلة");
     closeModal('favViewModal', 'favViewContent'); 
     loadFavorites(); 
     renderFeed(); 
@@ -1602,10 +1772,10 @@ function removeFavoriteFromModal() {
 
 async function sendQuoteToEmail() { 
   const userText = document.getElementById("userQuote").value; 
-  if (userText.trim() === "") return showToast("الرجاء كتابة الرسالة ✍️"); 
+  if (userText.trim() === "") return showToast("الرجاء كتابة الرسالة"); 
   
   const btn = document.getElementById("submitQuoteBtn"); 
-  btn.innerText = "جاري الإرسال ⏳..."; 
+  btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> جاري الإرسال..."; 
   btn.disabled = true; 
   
   try { 
@@ -1620,29 +1790,62 @@ async function sendQuoteToEmail() {
     }); 
     const result = await response.json(); 
     if (result.success) { 
-      showToast("تم الإرسال بنجاح! شكراً 🤍"); 
+      showToast("تم الإرسال بنجاح! شكراً لك"); 
       closeModal('suggestModal', 'suggestContent'); 
       document.getElementById("userQuote").value = ""; 
     } 
   } catch (error) { 
-    showToast("تأكد من اتصالك بالإنترنت 🌐"); 
+    showToast("تأكد من اتصالك بالإنترنت"); 
   } 
   
-  btn.innerText = "إرسال الرسالة 🚀"; 
+  btn.innerHTML = "<i class='fas fa-paper-plane'></i> إرسال الرسالة"; 
   btn.disabled = false; 
 }
 
-// ================= نظام "سوي رسالتك" المطور =================
+// ================= نظام "سوي رسالتك" بالتحكم المباشر وسلة الحذف =================
 const captureArea = document.getElementById("captureArea");
 const templateBg = document.getElementById("templateBg");
+const trashDropZone = document.getElementById("trashDropZone");
+
 let elementCounter = 0;
 let zIndexCounter = 5;
 let activeElement = null;
+
+// حالات التفاعل (سحب / تكبير / تدوير)
+let interactionMode = null; // 'drag' | 'scale' | 'rotate' | 'pinch'
 let initialDistance = null;
+let initialAngle = 0;
 let initialScale = 1;
-let initialX, initialY;
-let bgPosX = 50; 
-let bgPosY = 50; 
+let initialRotation = 0;
+let initialX = 0, initialY = 0;
+let centerPoint = { x: 0, y: 0 };
+let startRadius = 1;
+let startVectorAngle = 0;
+let bgPosX = 50, bgPosY = 50;
+let isOverTrash = false;
+
+function attachControlHandles(el) {
+  const scaleHandle = document.createElement("div");
+  scaleHandle.className = "transform-handle handle-scale";
+  scaleHandle.innerHTML = '<i class="fas fa-up-right-and-down-left-from-center"></i>';
+  scaleHandle.title = "اسحب لتغيير الحجم";
+
+  const rotateHandle = document.createElement("div");
+  rotateHandle.className = "transform-handle handle-rotate";
+  rotateHandle.innerHTML = '<i class="fas fa-rotate"></i>';
+  rotateHandle.title = "اسحب للتدوير";
+
+  el.appendChild(scaleHandle);
+  el.appendChild(rotateHandle);
+}
+
+function applyTransform(el) {
+  const cx = parseFloat(el.dataset.x) || 0;
+  const cy = parseFloat(el.dataset.y) || 0;
+  const scale = parseFloat(el.dataset.scale) || 1;
+  const rot = parseFloat(el.dataset.rotation) || 0;
+  el.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px)) scale(${scale}) rotate(${rot}deg)`;
+}
 
 function changeCanvasSize() {
   const ratio = document.getElementById("canvasSizeSelector").value;
@@ -1695,24 +1898,28 @@ function addOverlayImage(event) {
     reader.onload = function(e) {
       elementCounter++;
       zIndexCounter++;
+      const wrapper = document.createElement("div");
+      wrapper.className = "draggable-item";
+      wrapper.id = "dynElem_" + elementCounter;
+      wrapper.style.zIndex = zIndexCounter;
+      wrapper.style.top = "50%";
+      wrapper.style.left = "50%";
+      wrapper.dataset.scale = "1";
+      wrapper.dataset.rotation = "0";
+      wrapper.dataset.x = "0";
+      wrapper.dataset.y = "0";
+
       const newImg = document.createElement("img");
-      newImg.className = "draggable-item draggable-img";
-      newImg.id = "dynElem_" + elementCounter;
+      newImg.className = "draggable-img";
       newImg.src = e.target.result;
-      newImg.setAttribute("draggable", "false"); 
-      newImg.style.zIndex = zIndexCounter;
+      newImg.setAttribute("draggable", "false");
+
+      wrapper.appendChild(newImg);
+      attachControlHandles(wrapper);
+      applyTransform(wrapper);
       
-      newImg.dataset.scale = "1"; 
-      newImg.dataset.rotation = "0"; 
-      newImg.dataset.x = "0"; 
-      newImg.dataset.y = "0";
-      
-      newImg.style.top = "50%"; 
-      newImg.style.left = "50%"; 
-      newImg.style.transform = `translate(-50%, -50%) scale(1) rotate(0deg)`;
-      
-      captureArea.appendChild(newImg);
-      selectElement(newImg);
+      captureArea.appendChild(wrapper);
+      selectElement(wrapper);
     }
     reader.readAsDataURL(file);
   }
@@ -1721,63 +1928,72 @@ function addOverlayImage(event) {
 function addNewText() {
   elementCounter++;
   zIndexCounter++;
-  const newText = document.createElement("div");
-  newText.className = "draggable-item draggable-text";
-  newText.id = "dynElem_" + elementCounter;
-  newText.innerText = "اكتب رسالتك هنا...";
-  newText.style.zIndex = zIndexCounter;
+  const wrapper = document.createElement("div");
+  wrapper.className = "draggable-item draggable-text-wrap";
+  wrapper.id = "dynElem_" + elementCounter;
+  wrapper.style.zIndex = zIndexCounter;
+  wrapper.style.top = "50%";
+  wrapper.style.left = "50%";
+  wrapper.dataset.scale = "1";
+  wrapper.dataset.rotation = "0";
+  wrapper.dataset.x = "0";
+  wrapper.dataset.y = "0";
+
+  const textInner = document.createElement("div");
+  textInner.className = "draggable-text";
+  textInner.innerText = "اكتب رسالتك هنا...";
+
+  wrapper.appendChild(textInner);
+  attachControlHandles(wrapper);
+  applyTransform(wrapper);
   
-  newText.dataset.scale = "1"; 
-  newText.dataset.rotation = "0"; 
-  newText.dataset.x = "0"; 
-  newText.dataset.y = "0";
+  textInner.addEventListener("dblclick", () => enableInlineEdit(textInner));
   
-  newText.style.top = "50%"; 
-  newText.style.left = "50%"; 
-  newText.style.transform = `translate(-50%, -50%) scale(1) rotate(0deg)`;
-  
-  newText.addEventListener("dblclick", () => enableInlineEdit(newText));
-  
-  captureArea.appendChild(newText);
-  selectElement(newText);
+  captureArea.appendChild(wrapper);
+  selectElement(wrapper);
 }
 
-function enableInlineEdit(el, selectAll = false) {
-  el.contentEditable = "true";
-  el.focus();
+function enableInlineEdit(textEl, selectAll = false) {
+  textEl.contentEditable = "true";
+  textEl.focus();
   if (selectAll) {
     document.execCommand('selectAll', false, null);
   }
-  el.oninput = () => {
-    document.getElementById("activeTextInput").value = el.innerText;
+  textEl.oninput = () => {
+    document.getElementById("activeTextInput").value = textEl.innerText;
   };
-  el.onblur = () => {
-    el.contentEditable = "false";
+  textEl.onblur = () => {
+    textEl.contentEditable = "false";
   };
 }
 
-function addSticker(emoji) {
+function addIconSticker(iconClass) {
   elementCounter++;
   zIndexCounter++;
-  const sticker = document.createElement("div");
-  sticker.className = "draggable-item draggable-text draggable-sticker";
-  sticker.id = "dynElem_" + elementCounter;
-  sticker.innerText = emoji;
-  sticker.style.fontSize = "56px";
-  sticker.style.textShadow = "none";
-  sticker.style.zIndex = zIndexCounter;
+  const wrapper = document.createElement("div");
+  wrapper.className = "draggable-item draggable-shape";
+  wrapper.style.background = "transparent";
+  wrapper.style.width = "auto";
+  wrapper.style.height = "auto";
+  wrapper.id = "dynElem_" + elementCounter;
+  wrapper.dataset.shapeType = "icon";
+  wrapper.style.zIndex = zIndexCounter;
+  wrapper.style.top = "50%";
+  wrapper.style.left = "50%";
+  wrapper.dataset.scale = "1";
+  wrapper.dataset.rotation = "0";
+  wrapper.dataset.x = "0";
+  wrapper.dataset.y = "0";
 
-  sticker.dataset.scale = "1"; 
-  sticker.dataset.rotation = "0"; 
-  sticker.dataset.x = "0"; 
-  sticker.dataset.y = "0";
+  const iconEl = document.createElement("i");
+  iconEl.className = `fas ${iconClass} draggable-sticker-icon`;
+
+  wrapper.appendChild(iconEl);
+  attachControlHandles(wrapper);
+  applyTransform(wrapper);
   
-  sticker.style.top = "50%"; 
-  sticker.style.left = "50%"; 
-  sticker.style.transform = `translate(-50%, -50%) scale(1) rotate(0deg)`;
-  
-  captureArea.appendChild(sticker);
-  selectElement(sticker);
+  captureArea.appendChild(wrapper);
+  selectElement(wrapper);
   hidePickers();
 }
 
@@ -1789,15 +2005,15 @@ function addShape(type) {
   shape.id = "dynElem_" + elementCounter;
   shape.dataset.shapeType = type;
   shape.style.zIndex = zIndexCounter;
-
-  shape.dataset.scale = "1"; 
-  shape.dataset.rotation = "0"; 
-  shape.dataset.x = "0"; 
+  shape.style.top = "50%";
+  shape.style.left = "50%";
+  shape.dataset.scale = "1";
+  shape.dataset.rotation = "0";
+  shape.dataset.x = "0";
   shape.dataset.y = "0";
-  
-  shape.style.top = "50%"; 
-  shape.style.left = "50%"; 
-  shape.style.transform = `translate(-50%, -50%) scale(1) rotate(0deg)`;
+
+  attachControlHandles(shape);
+  applyTransform(shape);
   
   captureArea.appendChild(shape);
   selectElement(shape);
@@ -1822,67 +2038,53 @@ function selectElement(el) {
   }
   activeElement = el;
   
-  if (el !== templateBg) {
+  if (el && el !== templateBg) {
     el.classList.add("selected");
   }
   
-  if (el === templateBg) {
+  if (!el || el === templateBg) {
     document.getElementById("toolsPanel").style.display = "none";
   } else {
     document.getElementById("toolsPanel").style.display = "flex";
-    document.getElementById("activeElementScale").value = el.dataset.scale || 1;
-    document.getElementById("activeElementRotation").value = el.dataset.rotation || 0;
-    
-    const isText = el.classList.contains("draggable-text") && !el.classList.contains("draggable-sticker");
+    const textInner = el.querySelector(".draggable-text");
     const isShape = el.classList.contains("draggable-shape");
 
-    document.getElementById("textToolsRow").style.display = isText ? "flex" : "none";
+    document.getElementById("textToolsRow").style.display = textInner ? "flex" : "none";
     document.getElementById("shapeToolsRow").style.display = isShape ? "block" : "none";
 
-    if (isText) {
-      document.getElementById("activeTextInput").value = el.innerText;
+    if (textInner) {
+      document.getElementById("activeTextInput").value = textInner.innerText;
     }
   }
 }
 
 captureArea.addEventListener('click', (e) => {
   if (e.target.id === 'captureArea' || e.target.id === 'templateBg') {
-    if (activeElement && activeElement !== templateBg) {
-      activeElement.classList.remove("selected");
-    }
-    activeElement = null;
-    document.getElementById("toolsPanel").style.display = "none";
+    selectElement(null);
   }
 });
 
 function updateActiveElementText() {
-  if (!activeElement || !activeElement.classList.contains("draggable-text")) return;
-  activeElement.innerText = document.getElementById("activeTextInput").value;
-  activeElement.style.fontFamily = document.getElementById("activeFont").value;
-  activeElement.style.color = document.getElementById("activeColor").value;
+  if (!activeElement) return;
+  const textInner = activeElement.querySelector(".draggable-text");
+  if (!textInner) return;
+  textInner.innerText = document.getElementById("activeTextInput").value;
+  textInner.style.fontFamily = document.getElementById("activeFont").value;
+  textInner.style.color = document.getElementById("activeColor").value;
 }
 
 function updateActiveElementColor() {
   if (!activeElement || !activeElement.classList.contains("draggable-shape")) return;
   const color = document.getElementById("activeShapeColor").value;
-  if (activeElement.dataset.shapeType === 'ring') {
+  const type = activeElement.dataset.shapeType;
+  if (type === 'ring') {
     activeElement.style.borderColor = color;
+  } else if (type === 'icon') {
+    const icon = activeElement.querySelector("i");
+    if (icon) icon.style.color = color;
   } else {
     activeElement.style.background = color;
   }
-}
-
-function updateActiveElementTransform() {
-  if (!activeElement || activeElement === templateBg) return;
-  let scale = parseFloat(document.getElementById("activeElementScale").value);
-  let rotation = parseFloat(document.getElementById("activeElementRotation").value);
-  
-  activeElement.dataset.scale = scale; 
-  activeElement.dataset.rotation = rotation;
-  
-  let cx = activeElement.dataset.x || 0; 
-  let cy = activeElement.dataset.y || 0;
-  activeElement.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px)) scale(${scale}) rotate(${rotation}deg)`;
 }
 
 function bringToFront() {
@@ -1897,128 +2099,235 @@ function sendToBack() {
   activeElement.style.zIndex = Math.max(1, currentZ - 1);
 }
 
-function deleteActiveElement() {
-  if (activeElement && activeElement !== templateBg) { 
-    activeElement.remove(); 
-    activeElement = null; 
-    document.getElementById("toolsPanel").style.display = "none"; 
+// التكبير والتصغير بعجلة الماوس للكمبيوتر
+captureArea.addEventListener("wheel", (e) => {
+  if (activeElement && activeElement !== templateBg) {
+    e.preventDefault();
+    let currentScale = parseFloat(activeElement.dataset.scale) || 1;
+    const delta = e.deltaY < 0 ? 0.08 : -0.08;
+    const newScale = Math.max(0.25, Math.min(5, currentScale + delta));
+    activeElement.dataset.scale = newScale;
+    applyTransform(activeElement);
   }
-}
+}, { passive: false });
 
-// السحب والتحريك
+// أحداث السحب والتحكم المباشر بالماوس واللمس
 captureArea.addEventListener("touchstart", dragStart, {passive: false});
 captureArea.addEventListener("touchend", dragEnd, false);
 captureArea.addEventListener("touchmove", drag, {passive: false});
 captureArea.addEventListener("mousedown", dragStart, false);
-captureArea.addEventListener("mouseup", dragEnd, false);
-captureArea.addEventListener("mousemove", drag, false);
-captureArea.addEventListener("mouseleave", dragEnd, false);
+window.addEventListener("mouseup", dragEnd, false);
+window.addEventListener("mousemove", drag, false);
+
+function getClientCoords(e) {
+  if (e.touches && e.touches.length > 0) {
+    return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }
+  return { x: e.clientX, y: e.clientY };
+}
 
 function dragStart(e) { 
   if (e.target.isContentEditable) return;
-  if (e.target.classList.contains('draggable-item') || e.target.id === 'templateBg') { 
-    selectElement(e.target);
-    
-    if (e.touches && e.touches.length === 2 && e.target !== templateBg) {
-      initialDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      initialScale = parseFloat(activeElement.dataset.scale) || 1;
-    } else {
-      let xOffset = 0;
-      let yOffset = 0;
-      if (e.target !== templateBg) {
-        xOffset = parseFloat(activeElement.dataset.x) || 0;
-        yOffset = parseFloat(activeElement.dataset.y) || 0;
-      }
-      initialX = (e.type.includes("touch") ? e.touches[0].clientX : e.clientX) - xOffset; 
-      initialY = (e.type.includes("touch") ? e.touches[0].clientY : e.clientY) - yOffset; 
-    }
-  } 
-}
 
-function dragEnd() { 
-  initialDistance = null; 
+  const coords = getClientCoords(e);
+  const scaleHandle = e.target.closest(".handle-scale");
+  const rotateHandle = e.target.closest(".handle-rotate");
+  const item = e.target.closest(".draggable-item");
+
+  // 1. السحب من مقبض التكبير/التصغير
+  if (scaleHandle && item) {
+    e.preventDefault();
+    selectElement(item);
+    interactionMode = 'scale';
+    const rect = item.getBoundingClientRect();
+    centerPoint = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    startRadius = Math.max(10, Math.hypot(coords.x - centerPoint.x, coords.y - centerPoint.y));
+    initialScale = parseFloat(item.dataset.scale) || 1;
+    return;
+  }
+
+  // 2. السحب من مقبض التدوير
+  if (rotateHandle && item) {
+    e.preventDefault();
+    selectElement(item);
+    interactionMode = 'rotate';
+    const rect = item.getBoundingClientRect();
+    centerPoint = { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+    startVectorAngle = Math.atan2(coords.y - centerPoint.y, coords.x - centerPoint.x) * (180 / Math.PI);
+    initialRotation = parseFloat(item.dataset.rotation) || 0;
+    return;
+  }
+
+  // 3. سحب عنصر أو استخدام إصبعين على الهاتف
+  if (item) {
+    selectElement(item);
+    if (e.touches && e.touches.length === 2) {
+      interactionMode = 'pinch';
+      initialDistance = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      initialAngle = Math.atan2(
+        e.touches[1].clientY - e.touches[0].clientY,
+        e.touches[1].clientX - e.touches[0].clientX
+      ) * (180 / Math.PI);
+      initialScale = parseFloat(item.dataset.scale) || 1;
+      initialRotation = parseFloat(item.dataset.rotation) || 0;
+    } else {
+      interactionMode = 'drag';
+      const xOffset = parseFloat(item.dataset.x) || 0;
+      const yOffset = parseFloat(item.dataset.y) || 0;
+      initialX = coords.x - xOffset;
+      initialY = coords.y - yOffset;
+    }
+    return;
+  }
+
+  // 4. تحريك الخلفية
+  if (e.target.id === 'templateBg') {
+    selectElement(templateBg);
+    interactionMode = 'bg';
+    initialX = coords.x;
+    initialY = coords.y;
+  }
 }
 
 function drag(e) {
-  if (activeElement && (e.type.includes("mouse") ? e.buttons === 1 : true)) {
-    if (activeElement.isContentEditable) return;
-    e.preventDefault();
-    
-    if (activeElement.id === 'templateBg') {
-      let currentX = e.type.includes("touch") ? e.touches[0].clientX : e.clientX;
-      let currentY = e.type.includes("touch") ? e.touches[0].clientY : e.clientY;
-      
-      let dx = currentX - initialX; 
-      let dy = currentY - initialY;
-      let rect = captureArea.getBoundingClientRect();
-      
-      bgPosX = Math.max(0, Math.min(100, bgPosX - (dx / rect.width) * 100));
-      bgPosY = Math.max(0, Math.min(100, bgPosY - (dy / rect.height) * 100));
-      activeElement.style.objectPosition = `${bgPosX}% ${bgPosY}%`;
-      
-      initialX = currentX; 
-      initialY = currentY;
-    } else {
-      let rot = activeElement.dataset.rotation || 0; 
-      if (e.touches && e.touches.length === 2 && initialDistance) {
-        let currentDistance = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        let scale = Math.max(0.2, Math.min(5, initialScale * (currentDistance / initialDistance)));
-        
-        activeElement.dataset.scale = scale; 
-        document.getElementById("activeElementScale").value = scale;
-        
-        let cx = activeElement.dataset.x || 0; 
-        let cy = activeElement.dataset.y || 0;
-        activeElement.style.transform = `translate(calc(-50% + ${cx}px), calc(-50% + ${cy}px)) scale(${scale}) rotate(${rot}deg)`;
-      } else if (!e.touches || e.touches.length === 1) {
-        let currentX = (e.type.includes("touch") ? e.touches[0].clientX : e.clientX) - initialX; 
-        let currentY = (e.type.includes("touch") ? e.touches[0].clientY : e.clientY) - initialY; 
-        
-        activeElement.dataset.x = currentX; 
-        activeElement.dataset.y = currentY;
-        let scale = activeElement.dataset.scale || 1;
-        activeElement.style.transform = `translate(calc(-50% + ${currentX}px), calc(-50% + ${currentY}px)) scale(${scale}) rotate(${rot}deg)`;
+  if (!interactionMode || !activeElement) return;
+  if (e.type.includes("mouse") && e.buttons !== 1) return;
+  if (activeElement.isContentEditable) return;
+
+  e.preventDefault();
+  const coords = getClientCoords(e);
+
+  if (interactionMode === 'bg' && activeElement.id === 'templateBg') {
+    const dx = coords.x - initialX;
+    const dy = coords.y - initialY;
+    const rect = captureArea.getBoundingClientRect();
+    bgPosX = Math.max(0, Math.min(100, bgPosX - (dx / rect.width) * 100));
+    bgPosY = Math.max(0, Math.min(100, bgPosY - (dy / rect.height) * 100));
+    activeElement.style.objectPosition = `${bgPosX}% ${bgPosY}%`;
+    initialX = coords.x;
+    initialY = coords.y;
+    return;
+  }
+
+  if (interactionMode === 'scale') {
+    const currentRadius = Math.hypot(coords.x - centerPoint.x, coords.y - centerPoint.y);
+    const newScale = Math.max(0.25, Math.min(5, initialScale * (currentRadius / startRadius)));
+    activeElement.dataset.scale = newScale;
+    applyTransform(activeElement);
+    return;
+  }
+
+  if (interactionMode === 'rotate') {
+    const currentAngle = Math.atan2(coords.y - centerPoint.y, coords.x - centerPoint.x) * (180 / Math.PI);
+    const newRot = Math.round(initialRotation + (currentAngle - startVectorAngle));
+    activeElement.dataset.rotation = newRot;
+    applyTransform(activeElement);
+    return;
+  }
+
+  if (interactionMode === 'pinch' && e.touches && e.touches.length === 2) {
+    const currentDistance = Math.hypot(
+      e.touches[0].clientX - e.touches[1].clientX,
+      e.touches[0].clientY - e.touches[1].clientY
+    );
+    const currentAngle = Math.atan2(
+      e.touches[1].clientY - e.touches[0].clientY,
+      e.touches[1].clientX - e.touches[0].clientX
+    ) * (180 / Math.PI);
+
+    const scale = Math.max(0.25, Math.min(5, initialScale * (currentDistance / initialDistance)));
+    const rot = Math.round(initialRotation + (currentAngle - initialAngle));
+    activeElement.dataset.scale = scale;
+    activeElement.dataset.rotation = rot;
+    applyTransform(activeElement);
+    return;
+  }
+
+  if (interactionMode === 'drag') {
+    const currentX = coords.x - initialX;
+    const currentY = coords.y - initialY;
+    activeElement.dataset.x = currentX;
+    activeElement.dataset.y = currentY;
+    applyTransform(activeElement);
+
+    // إظهار سلة المهملات عند سحب العنصر لأسفل اللوحة
+    const canvasRect = captureArea.getBoundingClientRect();
+    if (coords.y > canvasRect.top + canvasRect.height * 0.62) {
+      trashDropZone.classList.add("visible");
+      const trashRect = trashDropZone.getBoundingClientRect();
+      const distToTrash = Math.hypot(
+        coords.x - (trashRect.left + trashRect.width / 2),
+        coords.y - (trashRect.top + trashRect.height / 2)
+      );
+      if (distToTrash < 58) {
+        trashDropZone.classList.add("danger");
+        isOverTrash = true;
+      } else {
+        trashDropZone.classList.remove("danger");
+        isOverTrash = false;
       }
+    } else {
+      trashDropZone.classList.remove("visible", "danger");
+      isOverTrash = false;
     }
   }
+}
+
+function dragEnd() { 
+  if (interactionMode === 'drag' && isOverTrash && activeElement && activeElement !== templateBg) {
+    activeElement.remove();
+    selectElement(null);
+    showToast("تم حذف العنصر");
+  }
+  trashDropZone.classList.remove("visible", "danger");
+  isOverTrash = false;
+  interactionMode = null;
+  initialDistance = null; 
 }
 
 // ================= دوال التحميل والنشر =================
 function exportCustomImage() {
   const btn = document.querySelector('.creator-card .action-btn:nth-child(1)');
-  const originalText = btn.innerHTML;
+  const originalHTML = btn.innerHTML;
   
-  btn.innerHTML = "جاري التجهيز ⏳..."; 
+  btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> جاري التجهيز..."; 
   btn.disabled = true;
   
+  const prevSelected = activeElement;
   if (activeElement && activeElement !== templateBg) {
     activeElement.classList.remove("selected");
   }
+  trashDropZone.style.display = "none";
 
   html2canvas(captureArea, { scale: 3, useCORS: true, backgroundColor: "#000000" }).then(canvas => {
-    if (activeElement && activeElement !== templateBg) {
-      activeElement.classList.add("selected");
+    trashDropZone.style.display = "flex";
+    if (prevSelected && prevSelected !== templateBg) {
+      prevSelected.classList.add("selected");
     }
     const link = document.createElement('a'); 
     link.download = 'رسالتي_الخاصة.jpg'; 
     link.href = canvas.toDataURL('image/jpeg', 0.92);
     link.click(); 
     
-    showToast("تم حفظ تصميمك بنجاح! 🎉"); 
-    btn.innerHTML = originalText; 
+    showToast("تم حفظ تصميمك بنجاح"); 
+    btn.innerHTML = originalHTML; 
     btn.disabled = false;
   }).catch(() => {
+    trashDropZone.style.display = "flex";
     showToast("حدث خطأ أثناء الحفظ");
-    btn.innerHTML = originalText; 
+    btn.innerHTML = originalHTML; 
     btn.disabled = false;
   });
 }
 
 function publishCustomImage() {
   const btn = document.querySelector('.creator-card .action-btn:nth-child(2)');
-  const originalText = btn.innerHTML;
+  const originalHTML = btn.innerHTML;
   
-  btn.innerHTML = "جاري النشر ⏳..."; 
+  btn.innerHTML = "<i class='fas fa-spinner fa-spin'></i> جاري النشر..."; 
   btn.disabled = true;
   
   if (activeElement && activeElement !== templateBg) {
@@ -2026,8 +2335,8 @@ function publishCustomImage() {
   }
   
   setTimeout(() => {
-    showToast("تم نشر رسالتك بنجاح! 🌟 ستظهر قريباً في قسم رسالة اليوم.");
-    btn.innerHTML = originalText;
+    showToast("تم نشر رسالتك بنجاح وستظهر قريباً في التطبيق");
+    btn.innerHTML = originalHTML;
     btn.disabled = false;
   }, 1200);
 }
