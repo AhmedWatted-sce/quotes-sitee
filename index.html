@@ -294,8 +294,8 @@ body {
   justify-content: flex-start;
   gap: 7px;
   padding: 8px 14px;
-  background: rgba(0, 0, 0, 0.9);
-  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
   overflow-x: auto;
   scrollbar-width: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
@@ -348,6 +348,13 @@ body {
   margin: 0; 
   height: 100dvh;
   background: var(--bg-black);
+  position: relative;
+  overflow: hidden;
+}
+
+/* التوهج السينمائي في الخلفية */
+.ambient-glow-bg {
+  display: none;
 }
 
 .feed-container { 
@@ -359,7 +366,8 @@ body {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none; 
   position: relative;
-  background: var(--bg-black);
+  z-index: 2;
+  background: transparent;
 }
 
 .feed-container::-webkit-scrollbar { 
@@ -376,7 +384,7 @@ body {
   padding: 144px 14px 16px 14px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  background: var(--bg-black);
+  background: transparent;
 }
 
 .post-stage {
@@ -479,6 +487,15 @@ body {
   font-size: 13px;
   font-weight: 700;
   color: var(--main-gold);
+}
+
+.desktop-only-action {
+  display: none;
+}
+
+/* لوحة الكمبيوتر الهادئة على اليسار */
+.desktop-left-companion {
+  display: none;
 }
 
 @keyframes pulseHeart { 
@@ -1246,12 +1263,27 @@ body {
     top: 0;
     justify-content: center;
     padding: 14px 20px;
-    background: rgba(0, 0, 0, 0.92);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(12px);
   }
 
   #todayTab {
     padding-top: 0 !important;
     height: 100vh;
+  }
+
+  /* التوهج السينمائي في الخلفية على الكمبيوتر */
+  .ambient-glow-bg {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(65px) brightness(0.24) saturate(1.25);
+    opacity: 0.85;
+    transition: background-image 0.6s ease;
+    pointer-events: none;
+    z-index: 0;
   }
 
   .feed-container {
@@ -1265,7 +1297,7 @@ body {
 
   .post-stage {
     flex-direction: row;
-    gap: 22px;
+    gap: 20px;
     width: auto;
     max-width: none;
     height: auto;
@@ -1276,20 +1308,25 @@ body {
     background: transparent;
     border: none;
     padding: 0;
-    gap: 18px;
+    gap: 16px;
+  }
+
+  .desktop-only-action {
+    display: flex;
   }
 
   .feed-action-wrapper {
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
 
   .feed-action-btn {
-    width: 50px;
-    height: 50px;
-    font-size: 20px;
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
     background: rgba(15, 15, 15, 0.85);
     border: 1.5px solid var(--main-gold);
+    backdrop-filter: blur(8px);
   }
 
   .post-card {
@@ -1299,11 +1336,82 @@ body {
     aspect-ratio: 9 / 16;
     max-width: 400px;
     border-radius: 24px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 22px 65px rgba(0, 0, 0, 0.9);
   }
 
   .post-img {
     object-fit: cover;
+  }
+
+  /* لوحة اليوم الهادئة وأزرار التنقل في الجانب الأيسر للشاشات العريضة */
+  @media (min-width: 1150px) {
+    .desktop-left-companion {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: fixed;
+      left: 34px;
+      bottom: 34px;
+      width: 245px;
+      z-index: 90;
+    }
+
+    .companion-card {
+      background: rgba(16, 16, 16, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 197, 174, 0.18);
+      border-radius: 20px;
+      padding: 16px 18px;
+      text-align: right;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    }
+
+    .companion-greeting {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--main-gold);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .companion-date {
+      font-size: 12px;
+      color: #aaa;
+      line-height: 1.6;
+    }
+
+    .desktop-nav-arrows {
+      display: flex;
+      gap: 10px;
+    }
+
+    .arrow-nav-btn {
+      flex: 1;
+      background: rgba(16, 16, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(214, 197, 174, 0.25);
+      color: var(--main-gold);
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .arrow-nav-btn:hover {
+      background: var(--main-gold-trans);
+      border-color: var(--main-gold);
+      transform: translateY(-1px);
+    }
   }
 
   #favTab, #createTab {
@@ -1378,6 +1486,9 @@ body {
 
   <!-- قسم رسالة اليوم -->
   <div id="todayTab" class="tab-content active-tab">
+    <!-- التوهج السينمائي للخلفية على الكمبيوتر -->
+    <div class="ambient-glow-bg" id="ambientGlowBg"></div>
+
     <!-- شريط تصنيفات الرسائل -->
     <div class="categories-bar" id="categoriesBar">
       <button class="cat-chip active" onclick="filterByCategory('all', this)">
@@ -1398,6 +1509,25 @@ body {
       <button class="cat-chip" onclick="filterByCategory('حكم', this)">
         <i class="fas fa-feather-pointed"></i> حكم
       </button>
+    </div>
+
+    <!-- بطاقة اليوم الهادئة وأزرار التنقل للكمبيوتر -->
+    <div class="desktop-left-companion">
+      <div class="companion-card">
+        <div class="companion-greeting" id="companionGreeting">
+          <i class="fas fa-sun"></i>
+          <span>طاب يومك</span>
+        </div>
+        <div class="companion-date" id="companionDate"></div>
+      </div>
+      <div class="desktop-nav-arrows">
+        <button class="arrow-nav-btn" onclick="scrollFeedByStep(-1)" title="الرسالة السابقة">
+          <i class="fas fa-chevron-up"></i> السابقة
+        </button>
+        <button class="arrow-nav-btn" onclick="scrollFeedByStep(1)" title="الرسالة التالية">
+          التالية <i class="fas fa-chevron-down"></i>
+        </button>
+      </div>
     </div>
 
     <div class="feed-container" id="feed"></div>
@@ -1681,7 +1811,6 @@ const quotesData = rawImages.map((src, idx) => ({
   category: categoryNames[idx % categoryNames.length]
 }));
 
-// مفتاح الإرسال لبريد المراجعة (Web3Forms)
 const REVIEW_API_KEY = "3863ddcd-c4bc-4099-9148-d4344f98bdd2"; 
 let currentFavOpenIndex = null; 
 let currentShareImgSrc = "";
@@ -1726,6 +1855,34 @@ function initApp() {
 
   initDailyReminderLoop();
   restoreSavedSignature();
+  populateCompanionCard();
+}
+
+function populateCompanionCard() {
+  const now = new Date();
+  const hour = now.getHours();
+  const greetEl = document.getElementById("companionGreeting");
+  const dateEl = document.getElementById("companionDate");
+
+  if (greetEl) {
+    if (hour >= 5 && hour < 12) {
+      greetEl.innerHTML = '<i class="fas fa-sun"></i> <span>صباح التفاؤل</span>';
+    } else if (hour >= 12 && hour < 18) {
+      greetEl.innerHTML = '<i class="fas fa-cloud-sun"></i> <span>طاب يومك بكل خير</span>';
+    } else {
+      greetEl.innerHTML = '<i class="fas fa-moon"></i> <span>مساء الطمأنينة</span>';
+    }
+  }
+
+  if (dateEl) {
+    try {
+      const gregorian = now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+      const hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      dateEl.innerHTML = `${gregorian}<br>${hijri}`;
+    } catch (e) {
+      dateEl.innerText = now.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+    }
+  }
 }
 
 function generateShuffledQuotes() {
@@ -1880,6 +2037,34 @@ function filterByCategory(category, btnEl) {
   document.getElementById("feed").scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function scrollFeedByStep(direction) {
+  const feed = document.getElementById("feed");
+  if (!feed) return;
+  feed.scrollBy({ top: direction * feed.clientHeight, behavior: "smooth" });
+}
+
+// اختصارات الكيبورد (سهم للأعلى والأسفل)
+window.addEventListener("keydown", (e) => {
+  const todayTab = document.getElementById("todayTab");
+  if (!todayTab || !todayTab.classList.contains("active-tab")) return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.isContentEditable) return;
+
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    scrollFeedByStep(1);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    scrollFeedByStep(-1);
+  }
+});
+
+function updateAmbientGlow(src) {
+  const glowEl = document.getElementById("ambientGlowBg");
+  if (glowEl && src) {
+    glowEl.style.backgroundImage = `url('${src}')`;
+  }
+}
+
 function renderFeed() {
   const feed = document.getElementById("feed");
   feed.innerHTML = "";
@@ -1889,9 +2074,14 @@ function renderFeed() {
     ? quotesData 
     : quotesData.filter(item => item.category === activeCategory);
 
+  if (filtered.length > 0) {
+    updateAmbientGlow(filtered[0].src);
+  }
+
   filtered.forEach((item, listIdx) => {
     const post = document.createElement("div");
     post.className = "post";
+    post.dataset.src = item.src;
     const isLiked = !!likedImages[item.index];
 
     post.innerHTML = `
@@ -1917,6 +2107,13 @@ function renderFeed() {
             </button>
             <span class="feed-action-label">نشر</span>
           </div>
+
+          <div class="feed-action-wrapper desktop-only-action">
+            <button class="feed-action-btn" onclick="downloadFromSrc('${item.src}')" aria-label="تحميل">
+              <i class="fas fa-download"></i>
+            </button>
+            <span class="feed-action-label">حفظ</span>
+          </div>
         </div>
       </div>
     `;
@@ -1924,6 +2121,23 @@ function renderFeed() {
   });
 
   setupDoubleTap();
+  observeActivePostGlow();
+}
+
+function observeActivePostGlow() {
+  const feed = document.getElementById("feed");
+  const posts = document.querySelectorAll(".post");
+  if (!("IntersectionObserver" in window) || posts.length === 0) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+        updateAmbientGlow(entry.target.dataset.src);
+      }
+    });
+  }, { root: feed, threshold: 0.6 });
+
+  posts.forEach(p => observer.observe(p));
 }
 
 function setupDoubleTap() {
@@ -2703,11 +2917,8 @@ async function publishCustomImage() {
         message: `المرسل: ${authorName}\n\nنص الرسالة المطلوب فحصها:\n${fullMessageText}\n\nالتاريخ: ${new Date().toLocaleString('ar-EG')}`
       })
     });
-  } catch (err) {
-    // حتى في حال عدم توفر اتصال لحظي يتم حفظ الطلب محلياً وإظهار رسالة الفحص
-  }
+  } catch (err) {}
 
-  // حفظ نسخة محلية في سجل المراجعة
   const pendingList = JSON.parse(localStorage.getItem("pendingReviewQuotes") || "[]");
   pendingList.push({
     author: authorName,
